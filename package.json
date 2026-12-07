@@ -27,6 +27,8 @@
     "@ai-sdk/groq": "^4.0.91",
     "@ai-sdk/provider": "^4.0.40",
     "@ai-sdk/react": "^4.0.196",
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20",
     "@neondatabase/serverless": "^1.2.2",
     "ai": "^7.1.1",
     "drizzle-orm": "^0.45.4",
