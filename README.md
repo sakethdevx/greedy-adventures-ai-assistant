@@ -2,7 +2,8 @@
 
 A faithful clone of the [greedyadventures.com](https://greedyadventures.com) homepage with an AI booking assistant embedded in it. Ask about the six experiences, see photos, compare packages, open a booking form, or get handed to a human. It is grounded in a scraped dataset, and it cannot write to the database by itself.
 
-- **Live:** <https://greedy-adventures-ai-assistant.vercel.app> (set after the first deploy; see the bottom of this file if it moved)
+- **Live:** <https://greedy-adventures-ai-assistant-zeta.vercel.app>
+- **Code:** <https://github.com/sakethdevx/greedy-adventures-ai-assistant>
 - **How it was built with Claude Code:** [`ai-log/`](ai-log/README.md) (narrative, review log, every prompt verbatim, the harness)
 
 ## Run it locally
