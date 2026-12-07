@@ -206,10 +206,17 @@ export const requestHumanHandoff = tool({
     question: userQuestion ?? topic,
     activities: site.experiences.map((e) => e.title),
   }),
-  toModelOutput: () => ({
+  toModelOutput: ({ output }) => ({
     type: "text",
     value:
-      "The call-back form is now shown. Tell the user in one sentence that they can leave their number there and a person will call them back. Do not promise a time and do not invent contact details.",
+      `The call-back form is now shown (reason: ${output.reason}). Now reply in two or three short sentences. First say plainly what you could not answer from the data and why, in your own words. ` +
+      (output.reason === "weight_or_medical_edge_case"
+        ? "State the published weight limit in kg that applies, say whether the number the user gave is over or under it, and say the operator decides on the day. "
+        : "") +
+      (output.reason === "source_conflict"
+        ? "Quote the package-page price and say the homepage figure differs. "
+        : "") +
+      "Then say they can leave their number in the form and a person will call them back. Do not promise a time and do not invent contact details.",
   }),
 });
 
