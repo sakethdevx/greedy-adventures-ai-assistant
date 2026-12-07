@@ -10,7 +10,7 @@ import { wrapLanguageModel } from "ai";
 /**
  * Single place that decides which model answers the chat.
  *
- *   AI_MODEL           primary model. "llama-3.3-70b-versatile" or "provider:model-id".
+ *   AI_MODEL           primary model. "openai/gpt-oss-120b" or "provider:model-id".
  *   AI_FALLBACK_MODEL  optional "provider:model-id". Used for ONE retry when the primary
  *                      hits a rate limit (429), a 5xx, or Groq's `tool_use_failed`.
  *
@@ -18,14 +18,14 @@ import { wrapLanguageModel } from "ai";
  * Unset AI_FALLBACK_MODEL means no fallback and the primary's error propagates as before.
  */
 
-const DEFAULT_PRIMARY = "llama-3.3-70b-versatile";
+const DEFAULT_PRIMARY = "openai/gpt-oss-120b";
 
 const PROVIDERS: Record<string, (modelId: string) => LanguageModelV4> = {
   groq: (id) => groq(id),
   google: (id) => google(id),
 };
 
-/** "groq:llama-3.3-70b-versatile" -> model. A bare id is treated as a Groq model id. */
+/** "groq:openai/gpt-oss-120b" -> model. A bare id is treated as a Groq model id. */
 export function resolveModel(spec: string): LanguageModelV4 {
   const trimmed = spec.trim();
   const colon = trimmed.indexOf(":");

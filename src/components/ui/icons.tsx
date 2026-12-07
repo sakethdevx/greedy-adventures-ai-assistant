@@ -76,3 +76,9 @@ export const BubbleIcon = (p: IconProps) => (
     <path d="M20.5 11.6c0 4.1-3.8 7.4-8.5 7.4-1.1 0-2.2-.2-3.2-.5L4 20l1.3-3.6c-1.1-1.3-1.8-3-1.8-4.8 0-4.1 3.8-7.4 8.5-7.4s8.5 3.3 8.5 7.4Z" />
   </Icon>
 );
+
+export const ArrowUpIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+  </Icon>
+);

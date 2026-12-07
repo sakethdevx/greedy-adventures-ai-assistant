@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, League_Gothic } from "next/font/google";
+import { ChatWidget } from "@/components/chat/chat-widget";
+import { site } from "@/lib/data";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,7 +24,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${leagueGothic.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ChatWidget logoUrl={site.brand.logoUrl} />
+      </body>
     </html>
   );
 }

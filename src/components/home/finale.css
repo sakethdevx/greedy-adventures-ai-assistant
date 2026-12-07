@@ -18,8 +18,10 @@
   object-fit: cover;
   object-position: 50% 32%;
   /* The real site fades the finale photo into the sky with this alpha mask (not a visible gradient). */
-  -webkit-mask-image: linear-gradient(90deg, #0000 0%, #000 48%), linear-gradient(#000 55%, #0000 96%); /* brand-allow-gradient */
-  mask-image: linear-gradient(90deg, #0000 0%, #000 48%), linear-gradient(#000 55%, #0000 96%); /* brand-allow-gradient */
+  -webkit-mask-image:
+    linear-gradient(90deg, #0000 0%, #000 48%), linear-gradient(#000 55%, #0000 96%); /* brand-allow-gradient */
+  mask-image:
+    linear-gradient(90deg, #0000 0%, #000 48%), linear-gradient(#000 55%, #0000 96%); /* brand-allow-gradient */
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
