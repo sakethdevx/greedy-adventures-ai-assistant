@@ -17,25 +17,25 @@ npm run db:seed                # load the 12 bookable packages from the dataset
 npm run dev                    # http://localhost:3000
 ```
 
-| Variable | Required | Notes |
-|---|---|---|
-| `GROQ_API_KEY` | yes | Chat model access |
-| `DATABASE_URL` | yes | Neon connection string (pooled is fine) |
-| `AI_MODEL` | no | Default `openai/gpt-oss-120b` |
-| `AI_FALLBACK_MODEL` | no | `provider:model-id`, for example `groq:qwen/qwen3.8-27b`. Used once when the primary returns a 429, a 5xx or a rejected tool call |
+| Variable            | Required | Notes                                                                                                                             |
+| ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `GROQ_API_KEY`      | yes      | Chat model access                                                                                                                 |
+| `DATABASE_URL`      | yes      | Neon connection string (pooled is fine)                                                                                           |
+| `AI_MODEL`          | no       | Default `openai/gpt-oss-120b`                                                                                                     |
+| `AI_FALLBACK_MODEL` | no       | `provider:model-id`, for example `groq:qwen/qwen3.8-27b`. Used once when the primary returns a 429, a 5xx or a rejected tool call |
 
 Other commands: `npm run check` (typecheck, lint, unit tests, brand check, dataset check, seed dry-run, ai-log mirror check), `npm run build`, `npm run eval` (live behaviour checks, see below), `npm run scrape` (refresh the dataset, via the `scrape-greedy` skill).
 
 ## What the assistant does
 
-| Ask | What happens |
-|---|---|
-| "What tandem options are in Pattaya?" | `showPackages` renders package cards from the dataset |
-| "Photos of the Nepal jump?" | `showMedia` renders images and video from an allow-list built from the dataset |
-| "Book Dubai for 2 next Friday" | `openBookingCard` opens a form. **Nothing is saved.** Only the person pressing *Confirm Booking* calls `POST /api/bookings` |
-| "Can I jump in Bali?", "bungee?", "I want a person" | `requestHumanHandoff` renders a call-back form, stored in `callback_requests` |
-| "Your site says Nepal is $400" | Quotes the package price ($750), flags the difference, offers a call-back |
-| "I weigh 110 kg, Dubai?" | States the published limit, says whether the number is over it, says the operator decides on the day. Never "you're approved" |
+| Ask                                                 | What happens                                                                                                                  |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| "What tandem options are in Pattaya?"               | `showPackages` renders package cards from the dataset                                                                         |
+| "Photos of the Nepal jump?"                         | `showMedia` renders images and video from an allow-list built from the dataset                                                |
+| "Book Dubai for 2 next Friday"                      | `openBookingCard` opens a form. **Nothing is saved.** Only the person pressing _Confirm Booking_ calls `POST /api/bookings`   |
+| "Can I jump in Bali?", "bungee?", "I want a person" | `requestHumanHandoff` renders a call-back form, stored in `callback_requests`                                                 |
+| "Your site says Nepal is $400"                      | Quotes the package price ($750), flags the difference, offers a call-back                                                     |
+| "I weigh 110 kg, Dubai?"                            | States the published limit, says whether the number is over it, says the operator decides on the day. Never "you're approved" |
 
 ### Safety properties
 
@@ -46,14 +46,14 @@ Other commands: `npm run check` (typecheck, lint, unit tests, brand check, datas
 
 ## Where to change things (a 1 to 2 file edit each)
 
-| Change | File |
-|---|---|
-| Tone, behaviour, a new rule | `src/lib/ai/system-prompt.ts` |
-| A new tool or card | `src/lib/ai/tools.ts`, `src/components/chat/cards/<name>.tsx`, one line in `tool-card-registry.tsx` (the `generative-ui-card` skill walks through it) |
-| Swap the model | `AI_MODEL` / `AI_FALLBACK_MODEL`, resolved in `src/lib/ai/model.ts` |
-| Weight, age or medical rules | `src/lib/eligibility.ts` (card and API both use it) |
-| A package, price or policy | refresh `src/data/greedy-adventures.json` through the scrape flow, then `npm run db:seed` |
-| Card look | `src/components/chat/cards/cards.css`, tokens in `.claude/skills/brand-guardrail/references/design-tokens.md` |
+| Change                       | File                                                                                                                                                  |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tone, behaviour, a new rule  | `src/lib/ai/system-prompt.ts`                                                                                                                         |
+| A new tool or card           | `src/lib/ai/tools.ts`, `src/components/chat/cards/<name>.tsx`, one line in `tool-card-registry.tsx` (the `generative-ui-card` skill walks through it) |
+| Swap the model               | `AI_MODEL` / `AI_FALLBACK_MODEL`, resolved in `src/lib/ai/model.ts`                                                                                   |
+| Weight, age or medical rules | `src/lib/eligibility.ts` (card and API both use it)                                                                                                   |
+| A package, price or policy   | refresh `src/data/greedy-adventures.json` through the scrape flow, then `npm run db:seed`                                                             |
+| Card look                    | `src/components/chat/cards/cards.css`, tokens in `.claude/skills/brand-guardrail/references/design-tokens.md`                                         |
 
 ## Why these choices
 
@@ -81,7 +81,7 @@ Other commands: `npm run check` (typecheck, lint, unit tests, brand check, datas
 
 ## Honest trade-offs and what is missing
 
-- **Free-tier limits.** Groq's free tier can slow or refuse a burst of questions. The fallback model and the error card soften this; they do not remove it. A paid tier or a second provider key is the real fix.
+- **Free-tier limits are the main risk for a live demo.** Groq's free tier has two ceilings per model: 8,000 tokens a minute and 200,000 tokens a day. A turn that shows a card costs two model requests, roughly 9,000 to 10,000 tokens, so one model serves about 20 turns a day and the two-model setup about 40. We hit the daily cap while testing: both models returned 429 and the widget showed its "busy, request a call back" message instead of a blank screen. The fallback and the error card soften this; they do not remove it. A Dev-tier Groq key, or a Gemini key as an extra fallback (`AI_FALLBACK_MODEL=google:<model>` plus `GOOGLE_GENERATIVE_AI_API_KEY`, already supported by `model.ts`), is the real fix. A full `npm run eval` is 11 live turns, so it uses over half of one model's daily budget; run a subset with `--only` while iterating.
 - **The rate limiter is in memory.** Per IP (20 chat requests, 10 booking requests and 5 call-backs a minute) plus a global chat ceiling. On Vercel each warm instance counts separately, so it deters casual abuse and protects the free quota, nothing more. Use Upstash or Vercel KV to make it exact.
 - **The data is a snapshot.** `src/data/greedy-adventures.json` was scraped once (the date is in the file). Prices and policies change on the real site; there is no live sync. Media is hot-linked from the original hosts and could break.
 - **The source disagrees with itself, and we say so.** Homepage tile prices differ from package prices for Nepal, Mount Abu and Dubai; Nepal altitude differs; weight and age limits vary by package. The package wins, the difference is stated, and anything unpublished (for example the Pattaya weight and age limits, the Mount Abu surcharge amounts) goes to a human.

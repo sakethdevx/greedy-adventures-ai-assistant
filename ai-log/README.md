@@ -78,6 +78,18 @@ Things found by using the product, not by a reviewer (these are the ones worth r
   - Lesson: instructions inside a tool result are the last thing the model reads before it answers, so they override the system prompt. Behaviour rules belong in one place, and a receipt must not contradict them.
 - **Layout check.** Each live-change recipe is a one or two file edit: tone is `system-prompt.ts`; a new card is `tools.ts`, `cards/<name>.tsx` and one line in `tool-card-registry.tsx`; the model is an env var resolved in `model.ts`; weight, age and medical rules are `eligibility.ts`, used by the card and the API; a package is the dataset plus `db:seed`.
 
+### Phase 5 (final `/code-review` over `52e2361..HEAD`)
+
+Seven findings, all applied.
+
+- Fixed (important): the eval's "no invented prices" check looked for the digits anywhere in the stringified dataset, so `$75` or `฿950` passed because those digits occur inside ids and coordinates. It now compares against the exact set of amounts the dataset publishes, and also recognises `THB 9,500` and `9,500 AED`. The earlier sentence in this file that said "every amount must appear in the dataset" was only true after this fix.
+- Fixed (important): the row-count checks ("no booking row was written") passed silently when the database was unreachable. They now fail with an explicit message unless `--no-db` is passed on purpose.
+- Fixed (important): the handoff receipt told the model to "state the published weight limit in kg" even for packages that publish none (all of Pattaya), which invites an invented limit. It now says to state it only if the data has one, otherwise to say none is published and not name one.
+- Fixed (nits): `--only` with a typo now errors instead of running a subset and reporting a pass; the retry waits only for 429, 5xx or a mid-stream error rather than a 400; the "booking made" and "approved" matchers cover more phrasings and judge one sentence at a time, so "I can only take payment on the day" no longer excuses "your booking is all set".
+- The README live-URL finding is resolved by the deploy step, which replaces the placeholder with the real link.
+
+Found by running it, not by a reviewer: **the Groq free tier also has a daily cap** of 200,000 tokens per model. Heavy testing exhausted both models, every request returned 429, and the widget degraded to its "busy, request a call back" message as designed. That is now in the README as the main risk for a live demo.
+
 ## Process notes
 
 - `prompts.md` is exported verbatim by a Stop hook and refuses to write if it sees a key, so keys live in `.env` only and were never pasted into a prompt.
