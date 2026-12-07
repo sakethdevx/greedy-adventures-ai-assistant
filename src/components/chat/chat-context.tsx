@@ -9,6 +9,8 @@ import { createContext, useContext } from "react";
 export interface ChatActions {
   /** Send a user message as if typed (used by quick-reply buttons). */
   send: (text: string) => void;
+  /** Open the booking card for a package straight away (no model call, no tokens). */
+  openBooking: (packageId: string) => void;
   /** True while the assistant is answering; cards disable chat-driven buttons meanwhile. */
   busy: boolean;
 }

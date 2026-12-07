@@ -1,10 +1,11 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport } from "ai";
+import { DefaultChatTransport, generateId } from "ai";
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpIcon, BubbleIcon, CloseIcon } from "@/components/ui/icons";
+import type { OpenBookingOutput } from "@/lib/card-types";
 import type { ChatMessage } from "@/lib/ai/tools";
 import { ChatActionsProvider } from "./chat-context";
 import { MessageList } from "./message-list";
@@ -29,13 +30,22 @@ export function ChatWidget({ logoUrl }: { logoUrl: string }) {
   const endRef = useRef<HTMLDivElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
 
-  const { messages, sendMessage, status, error, stop } = useChat<ChatMessage>({
+  const [opening, setOpening] = useState(false);
+
+  const { messages, sendMessage, setMessages, status, error, stop } = useChat<ChatMessage>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
-  const busy = status === "submitted" || status === "streaming";
+  const busy = status === "submitted" || status === "streaming" || opening;
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end" });
+    // A tall booking form should open at its top, not scrolled to its Confirm button.
+    const last = messages.at(-1);
+    const form = last?.parts.some((p) => p.type === "tool-openBookingCard");
+    if (form) {
+      document.getElementById(`msg-${last?.id}`)?.scrollIntoView({ block: "start" });
+    } else {
+      endRef.current?.scrollIntoView({ block: "end" });
+    }
   }, [messages, status, open]);
 
   useEffect(() => {
@@ -54,13 +64,55 @@ export function ChatWidget({ logoUrl }: { logoUrl: string }) {
     setInput("");
   }
 
+  /**
+   * Select on a package card. The booking form's data is read-only and built on the server
+   * (GET /api/booking-card), then placed in the chat as a normal openBookingCard result.
+   * Nothing is created: the booking is written only when the person presses Confirm Booking.
+   */
+  async function openBooking(packageId: string) {
+    if (busy) return;
+    setOpening(true);
+    try {
+      const res = await fetch(`/api/booking-card?packageId=${encodeURIComponent(packageId)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const output = (await res.json()) as OpenBookingOutput;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: generateId(),
+          role: "assistant",
+          parts: [
+            {
+              type: "tool-openBookingCard",
+              toolCallId: generateId(),
+              state: "output-available",
+              input: { packageId },
+              output,
+            },
+          ],
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: generateId(),
+          role: "assistant",
+          parts: [{ type: "text", text: "I could not open the booking form. Please try again." }],
+        },
+      ]);
+    } finally {
+      setOpening(false);
+    }
+  }
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     submit(input);
   }
 
   return (
-    <ChatActionsProvider value={{ send: submit, busy }}>
+    <ChatActionsProvider value={{ send: submit, openBooking, busy }}>
       {!open && (
         <button
           ref={launcherRef}

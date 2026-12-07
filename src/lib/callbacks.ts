@@ -6,16 +6,18 @@ import { z } from "zod";
  * handoff card both send exactly this shape. Shared by the browser and `/api/callbacks`,
  * which re-validates it: never trust the client copy.
  */
+export const PhoneSchema = z
+  .string()
+  .trim()
+  .regex(/^\+?[\d\s().-]{6,20}$/, "Enter a phone number we can call, with country code")
+  .refine(
+    (v) => v.replace(/\D/g, "").length >= 7,
+    "Enter a phone number we can call, with country code",
+  );
+
 export const CallbackRequestSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[\d\s().-]{6,20}$/, "Enter a phone number we can call, with country code")
-    .refine(
-      (v) => v.replace(/\D/g, "").length >= 7,
-      "Enter a phone number we can call, with country code",
-    ),
+  phone: PhoneSchema,
   // Empty optional fields become undefined so the database stores NULL, not "".
   email: z
     .union([z.literal(""), z.email("Enter a valid email").max(200)])

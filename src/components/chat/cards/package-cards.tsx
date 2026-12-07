@@ -11,7 +11,7 @@ import "./cards.css";
 type Part = Extract<ToolCardProps["part"], { type: "tool-showPackages" }>;
 
 function PackageCard({ pkg, single }: { pkg: PackageCardData; single: boolean }) {
-  const { send, busy } = useChatActions();
+  const { openBooking, busy } = useChatActions();
   return (
     <article className={`cc-card${single ? "" : " cc-card-row"}`}>
       <div className="cc-img">
@@ -51,7 +51,7 @@ function PackageCard({ pkg, single }: { pkg: PackageCardData; single: boolean })
             type="button"
             className="btn btn-dark cc-btn"
             disabled={busy}
-            onClick={() => send(`I'd like to book the ${pkg.name} package: ${pkg.experienceTitle}`)}
+            onClick={() => openBooking(pkg.id)}
           >
             Select
           </button>

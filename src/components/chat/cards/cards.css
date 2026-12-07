@@ -219,3 +219,288 @@
   outline: 2px solid var(--sky);
   outline-offset: 2px;
 }
+
+/* Booking card */
+.bk {
+  gap: 14px;
+  padding: 16px;
+}
+
+.bk-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bk-head p {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.bk-head span {
+  color: var(--muted);
+}
+
+.bk-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.bk-group legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bk-group legend + * {
+  clear: both;
+}
+
+.bk-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bk-opt {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.bk-opt:hover {
+  border-color: #cfcfcf;
+}
+
+.bk-opt-on {
+  border-color: var(--ink);
+}
+
+.bk-opt input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.bk-opt-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bk-opt-main strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bk-opt-main small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.bk-opt-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bk-opt-price small {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.bk-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bk-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+}
+
+.bk-step output {
+  min-width: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-step .round-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.bk-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.bk-check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--ink);
+}
+
+.bk-policy {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+}
+
+.bk-policy h4 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bk-policy ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+  list-style: disc;
+}
+
+.bk-advice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.bk-advice ul {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--ink-2);
+  list-style: disc;
+}
+
+.bk-advice-needs_review {
+  border-color: var(--star);
+}
+
+.bk-advice-ineligible {
+  border-color: var(--destructive, #df2225);
+}
+
+.bk-advice-ineligible > strong {
+  color: #df2225;
+}
+
+.bk-fine {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.bk-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-total strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.bk-confirm {
+  width: 100%;
+}
+
+.bk-confirm:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bk .cb-err {
+  color: #df2225;
+  font-size: 12.5px;
+}
+
+.bk input:focus-visible,
+.bk button:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* Confirmation ticket */
+.bk-ticket {
+  border-style: dashed;
+  border-color: var(--ink);
+}
+
+.bk-ticket-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bk-ref {
+  font-family: var(--display);
+  font-size: 44px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.bk-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.bk-dl dt {
+  color: var(--muted);
+}
+
+.bk-dl dd {
+  margin: 0;
+  font-weight: 500;
+}

@@ -2,8 +2,13 @@ import "server-only";
 import { tool, type InferUITools, type UIMessage } from "ai";
 import { z } from "zod";
 import { site } from "@/lib/data";
-import type { MediaItem, ShowMediaOutput, ShowPackagesOutput } from "@/lib/card-types";
-import { allPackages, packageCardData } from "./card-data";
+import type {
+  MediaItem,
+  OpenBookingOutput,
+  ShowMediaOutput,
+  ShowPackagesOutput,
+} from "@/lib/card-types";
+import { allPackages, buildBookingCard, packageCardData } from "./card-data";
 
 /**
  * The assistant's tools. Each `execute` is READ-ONLY and builds its output from
@@ -147,9 +152,42 @@ export const showMedia = tool({
   }),
 });
 
+export const openBookingCard = tool({
+  description:
+    "Open the booking form card so the user can fill in and confirm a booking request. It does NOT book anything: only the user pressing Confirm Booking does. Use when the user wants to book, and you know the package (or at least the experience). Pass travelDate (YYYY-MM-DD) and participants only if the user stated them.",
+  inputSchema: z.object({
+    packageId: z.enum(PACKAGE_IDS).optional(),
+    experienceSlug: z
+      .enum(EXPERIENCE_SLUGS)
+      .optional()
+      .describe("Use when only the experience is known"),
+    travelDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    participants: z.number().int().min(1).max(10).optional(),
+  }),
+  // Read-only on purpose: this returns data for the card and never writes to the database.
+  execute: async (input): Promise<OpenBookingOutput> => buildBookingCard(input),
+  toModelOutput: ({ output }) => ({
+    type: "text",
+    value:
+      output.status === "ready"
+        ? `Booking form shown for ${output.experienceTitle}${
+            output.selectedId
+              ? ` (${output.selectedId})`
+              : " (person still chooses a package in the form)"
+          }. Nothing is booked until the person presses Confirm Booking.${
+            output.prefillNotes.length ? ` ${output.prefillNotes.join(" ")}` : ""
+          }`
+        : "No booking form was opened because no package was identified. Show packages with showPackages, or ask which one.",
+  }),
+});
+
 export const tools = {
   showPackages,
   showMedia,
+  openBookingCard,
   getPackageDetails,
 };
 

@@ -9,7 +9,11 @@ export function MessageList({ messages }: { messages: ChatMessage[] }) {
   return (
     <ol className="chat-list">
       {messages.map((message) => (
-        <li key={message.id} className={`chat-msg chat-msg-${message.role}`}>
+        <li
+          key={message.id}
+          id={`msg-${message.id}`}
+          className={`chat-msg chat-msg-${message.role}`}
+        >
           {message.parts.map((part, index) => {
             if (part.type === "text") {
               if (!part.text.trim()) return null;
