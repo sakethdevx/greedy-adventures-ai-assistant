@@ -12,7 +12,8 @@ import { defaultSettingsMiddleware, wrapLanguageModel } from "ai";
  *
  *   AI_MODEL           primary model. "openai/gpt-oss-120b" or "provider:model-id".
  *   AI_FALLBACK_MODEL  optional "provider:model-id". Used for ONE retry when the primary
- *                      hits a rate limit (429), a 5xx, or Groq's `tool_use_failed`.
+ *                      hits a rate limit (429), a 5xx, or Groq rejecting a malformed tool call
+ *                      (`tool_use_failed` / "tool call validation failed").
  *
  * Supported providers: groq (default when no prefix), google.
  * Unset AI_FALLBACK_MODEL means no fallback and the primary's error propagates as before.
@@ -76,7 +77,11 @@ export function isFallbackWorthy(error: unknown, depth = 0): boolean {
   if (typeof e.statusCode === "number" && (e.statusCode === 429 || e.statusCode >= 500)) {
     return true;
   }
-  if (/tool_use_failed|rate[_ ]limit|too many requests/i.test(safeText(error))) {
+  if (
+    /tool_use_failed|tool call validation failed|rate[_ ]limit|too many requests/i.test(
+      safeText(error),
+    )
+  ) {
     return true;
   }
   return isFallbackWorthy(e.cause, depth + 1);
