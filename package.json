@@ -18,6 +18,7 @@
     "check:data": "tsx scripts/check-data.ts",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx --conditions react-server scripts/seed.ts",
+    "eval": "tsx --conditions react-server scripts/eval-chat.ts",
     "check:seed": "tsx --conditions react-server scripts/seed.ts --dry-run",
     "ai-log:sync": "tsx scripts/sync-ai-log-system.ts",
     "ai-log:sync:check": "tsx scripts/sync-ai-log-system.ts --check",
