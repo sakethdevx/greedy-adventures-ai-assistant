@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   char,
   check,
   date,
@@ -50,6 +51,8 @@ export const packages = pgTable("packages", {
     enum: ["included", "not_provided", "unstated"],
   }).notNull(),
   badge: text("badge"),
+  /** False once a re-scrape drops the package: it stays for old bookings but can no longer be booked. */
+  active: boolean("active").notNull().default(true),
   sourceUrl: text("source_url").notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull(),
 });
@@ -86,7 +89,10 @@ export const bookings = pgTable(
     idempotencyKey: text("idempotency_key").notNull().unique(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [check("bookings_participants_range", sql`${t.participants} between 1 and 6`)],
+  (t) => [
+    check("bookings_participants_range", sql`${t.participants} between 1 and 6`),
+    check("bookings_jumpers_match", sql`jsonb_array_length(${t.jumpers}) = ${t.participants}`),
+  ],
 );
 
 /** The real site's "Request a call back" form: its only human channel. */

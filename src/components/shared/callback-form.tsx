@@ -43,6 +43,16 @@ export function CallbackForm({
       source,
     };
 
+    // The honeypot is hidden from people. If something (autofill, an extension) filled it, say so
+    // instead of failing silently; the server rejects it too.
+    if (input.website) {
+      setStatus({
+        kind: "error",
+        message: "Something went wrong. Please reload the page and try again.",
+      });
+      return;
+    }
+
     const parsed = CallbackRequestSchema.safeParse(input);
     if (!parsed.success) {
       const next: Record<string, string> = {};

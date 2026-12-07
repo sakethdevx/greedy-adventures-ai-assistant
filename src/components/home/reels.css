@@ -136,3 +136,8 @@
     grid-auto-columns: min(42%, 170px);
   }
 }
+
+/* The rail clips overflow, so draw the focus ring inside the card. */
+.reel-card:focus-visible {
+  outline-offset: -3px;
+}

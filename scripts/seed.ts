@@ -5,7 +5,7 @@
  *   npm run db:seed              write to the database in DATABASE_URL
  *   npm run db:seed -- --dry-run build and validate the rows without touching any database
  */
-import { getTableColumns, sql } from "drizzle-orm";
+import { getTableColumns, notInArray, sql } from "drizzle-orm";
 import { loadEnv } from "./load-env";
 
 loadEnv();
@@ -24,7 +24,9 @@ async function main() {
 
   console.log(`${rows.length} packages from ${site.experiences.length} experiences`);
   for (const r of rows) {
-    console.log(`  ${r.id.padEnd(40)} ${String(r.priceText).padEnd(10)} ${r.currency}  ${r.category}`);
+    console.log(
+      `  ${r.id.padEnd(40)} ${String(r.priceText).padEnd(10)} ${r.currency}  ${r.category}`,
+    );
   }
 
   if (dryRun) {
@@ -44,13 +46,17 @@ async function main() {
   );
   await db.insert(packages).values(rows).onConflictDoUpdate({ target: packages.id, set });
 
-  const stored = await db.select({ id: packages.id }).from(packages);
-  const stale = stored.filter((s) => !ids.has(s.id));
-  console.log(`\nUpserted ${rows.length} rows. Table now has ${stored.length}.`);
-  if (stale.length > 0) {
+  // Packages that left the dataset stay for old bookings but can no longer be booked.
+  const retired = await db
+    .update(packages)
+    .set({ active: false })
+    .where(notInArray(packages.id, [...ids]))
+    .returning({ id: packages.id });
+
+  console.log(`\nUpserted ${rows.length} active rows.`);
+  if (retired.length > 0) {
     console.warn(
-      `Warning: ${stale.length} row(s) in the database are no longer in the dataset ` +
-        `(left in place because bookings may reference them): ${stale.map((s) => s.id).join(", ")}`,
+      `Retired ${retired.length} package(s) no longer in the dataset: ${retired.map((r) => r.id).join(", ")}`,
     );
   }
 }

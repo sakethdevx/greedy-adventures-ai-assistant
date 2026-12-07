@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CallbackForm } from "@/components/shared/callback-form";
 import { CloseIcon } from "@/components/ui/icons";
 
@@ -11,6 +11,8 @@ import { CloseIcon } from "@/components/ui/icons";
  */
 export function ContactDialog({ activities }: { activities: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  // Bumped on every close so a finished or half-filled form never greets the next visitor.
+  const [session, setSession] = useState(0);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -28,9 +30,18 @@ export function ContactDialog({ activities }: { activities: string[] }) {
       ref={dialog}
       className="contact-dlg"
       aria-labelledby="contactTitle"
+      onClose={() => setSession((n) => n + 1)}
       onClick={(e) => {
-        // A click on the backdrop lands on the <dialog> element itself.
-        if (e.target === dialog.current) dialog.current?.close();
+        // Close only when the click is outside the dialog box (the backdrop), not on its padding.
+        const el = dialog.current;
+        if (!el || e.target !== el) return;
+        const r = el.getBoundingClientRect();
+        const inside =
+          e.clientX >= r.left &&
+          e.clientX <= r.right &&
+          e.clientY >= r.top &&
+          e.clientY <= r.bottom;
+        if (!inside) el.close();
       }}
     >
       <button
@@ -45,7 +56,7 @@ export function ContactDialog({ activities }: { activities: string[] }) {
       <p className="cd-sub">
         Leave your number and we&apos;ll call you back to answer your questions.
       </p>
-      <CallbackForm source="site" activities={activities} />
+      <CallbackForm key={session} source="site" activities={activities} />
     </dialog>
   );
 }

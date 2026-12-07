@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Flag } from "@/components/ui/flag";
-import { destinationBySlug, experiencesByCategory, iconUrl, startingPackage } from "@/lib/data";
+import { destinationBySlug, experiencesByCategory, startingPackage } from "@/lib/data";
+import { iconUrl } from "@/lib/urls";
 import type { Experience } from "@/lib/types";
 import { Rail } from "./rail";
 import "./courses.css";

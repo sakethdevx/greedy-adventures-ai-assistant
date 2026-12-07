@@ -16,8 +16,8 @@
     "scrape": "tsx scripts/scrape.ts",
     "check:data": "tsx scripts/check-data.ts",
     "db:push": "drizzle-kit push",
-    "db:seed": "tsx scripts/seed.ts",
-    "check:seed": "tsx scripts/seed.ts --dry-run",
+    "db:seed": "tsx --conditions react-server scripts/seed.ts",
+    "check:seed": "tsx --conditions react-server scripts/seed.ts --dry-run",
     "ai-log:sync": "tsx scripts/sync-ai-log-system.ts",
     "ai-log:sync:check": "tsx scripts/sync-ai-log-system.ts --check",
     "ai-log:stop": "npm run --silent ai-log:hook && npm run --silent ai-log:sync -- --hook"
@@ -33,6 +33,7 @@
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

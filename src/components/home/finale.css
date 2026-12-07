@@ -52,8 +52,9 @@
   font-size: 15px;
 }
 
+/* The CTA sits on the light part of the sky gradient: dark ring. The footer below overrides to white. */
 .finale :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--ink);
 }
 
 /* Footer: full-bleed dark band behind the 1200px content */

@@ -251,6 +251,11 @@
   outline-color: #fff;
 }
 
+/* The menu is a white panel: its focus ring must be dark. */
+.hero .acct-menu :focus-visible {
+  outline-color: var(--ink);
+}
+
 @keyframes hero-nudge {
   0%,
   100% {

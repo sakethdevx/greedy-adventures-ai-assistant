@@ -1,6 +1,6 @@
 # Greedy Adventures design tokens
 
-Extracted from the live greedyadventures.com CSS (Dec 2026). The source of truth for every UI decision. If this file and a guess disagree, this file wins; if this file and the live site disagree, re-run the `scrape-greedy` skill and update this file.
+Extracted from the live greedyadventures.com CSS (Dec 2026) and verified against the clone with side-by-side screenshots at 1440 and 390 px. The source of truth for every UI decision. If this file and a guess disagree, this file wins; if this file and the live site disagree, re-run the `scrape-greedy` skill and update this file.
 
 ## Colour
 | Token | Value | Use |
@@ -37,38 +37,43 @@ Any other gradient is a bug. A new gradient needs evidence on the live site and 
 
 ## Typography
 - **Inter** (`--sans`): body and UI. Weights 400, 500, 600, 700, 800. Base 16px / line-height 1.4, `-webkit-font-smoothing: antialiased`.
-- **League Gothic** (`--display`): uppercase display only (finale "NERVOUS? GOOD. ASK AWAY." at 88px desktop / 64 / 56 mobile, letter-spacing `.015em`, line-height 1). Hero h1 likely uses it at desktop widths: confirm in Phase 2 with a screenshot.
-- Load both with `next/font/google`.
+- **League Gothic** (`--display`): **every section heading and the hero h1**, always uppercase (the site overrides its Inter heading rule with `.hero h1, .h2, .places-head h2, .finale-cta h2 { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: 1 }`). Card titles, labels and body copy stay Inter.
+- Load both with `next/font/google` (CSS variables `--font-inter`, `--font-league-gothic`).
 
 | Element | Spec |
 |---|---|
-| hero h1 | `clamp(40px, 5vw, 76px)`, weight 800, tracking `-.04em`, `text-wrap: balance`, shadow `0 2px 24px #06183c59`, line-height 1 |
+| hero h1 | League Gothic, `clamp(44px, 5.2vw, 76px)` (42px at 600px and below), weight 400, tracking `.03em`, `text-wrap: balance`, shadow `0 2px 24px #06183c59`, line-height 1 |
 | hero sub | 19px (15px mobile) / 500, colour `#ffffffeb`, shadow `0 1px 16px #06183c73`, margin-top 16px |
 | section `.label` | 16px / 400, `muted` |
-| section `.h2` | 40px (34 / 30 mobile) / 500, tracking `-.025em`, line-height 1.15, margin-top 10px |
-| finale h2 | Inter 64px / 500, tracking `-.025em`, `ink` (League Gothic variant on desktop) |
-| card / why title | 15.5px / 600, tracking `-.01em`, line-height 1.25–1.3, clamp 2 lines |
+| section `.h2` and "Where to next?" | League Gothic 54px (46 at 960, 40 at 600), tracking `.015em`, line-height 1, margin-top 10px |
+| finale h2 | League Gothic 88px (76 at 1280, 64 at 960, 56 at 600), tracking `.015em` |
+| contact dialog h2 | League Gothic 44px (36 mobile) |
+| card / why title | Inter 15.5px / 600, tracking `-.01em`, line-height 1.25–1.3, clamp 2 lines |
 | card meta | 12.5px, `muted`, line-height 1.35 |
 | place name | 13px / 600, uppercase, tracking `.16em` |
 | brand wordmark | 18px / 600, tracking `-.01em` |
 | nav links | 14px, tracking `.01em`, gap 34px |
 
 ## Layout and spacing
-- Wrap `max-width: 1200px`, side padding 64px (24px mobile). Base `--gap: 16px` (12px small), `--head-gap: 24px`.
-- Section top margins: places 72px · why 88 (72 mobile) · block 104 (80 mobile) · finale 104.
-- Nav: 80px high, padding `0 64px` (`0 24px` mobile), sticky white variant `nav-light` with `1px line` bottom border.
-- Breakpoint behaviour: places 6 up, 4 up, 44% on phones; courses 5, 4, 3, 56%/200px; reels 6, 5, 4, 42%/170px; why grid 4 then 2 columns; footer grid `1.4fr repeat(3, 1fr)` then 2 columns.
+- `.wrap`: `max-width: 1200px + 48px`, **side padding 24px** (content column 1200px). The nav is separate: height 80px, padding `0 64px` (`0 24px` below 960px).
+- Base `--gap: 16px` (12px at 600px and below), `--head-gap: 24px`.
+- Section top margins: places 72px · why 88 (72 below 960) · block 104 (80 below 600) · finale 104.
+- Breakpoints: 1280 (finale type, footer grid), 1100 (courses 4 up, reels 5), 960 (nav collapses to the menu button, places 4 up, courses 3, reels 4, why 2 columns, footer 2 columns), 760 (courses `min(56%, 200px)`, reels `min(42%, 170px)`), 600 (places 44%, one-column heads, stories become a snap rail at 72%).
+- Hero is `100svh` (min 620, 540 below 960) with the photo 124% tall at `top: -10%`, parallax by JS.
+
+### Values the live CSS uses that are not named tokens
+Neutral, all verified in the site stylesheet: `#cfcfcf` (menu/field hover border), `#e9eaed` (close-button hover), `#2f3640` (finale paragraph), `#0f0f0f61` (glass pill behind reel country), `#08102073` / `#081020a6` (hero scroll button). Hero buttons are 50px high (46px at 600px and below); the Why tile radius is 16 and 14 at 600px and below. Our form hint text uses `muted`, not `muted-2`, to pass AA contrast.
 
 ## Components
 - **Buttons** (`.btn`): pill (`border-radius: 999px`), 46px high, `0 24px` padding, 15px / 500, tracking `-.005em`, hover `translateY(-1px)`. Variants: `white` (ink on #fff) · `glass` (white on `#ffffff40`, blur 12, hover `#ffffff57`) · `dark` (#fff on #111, hover #000) · `light` (ink on #fff, `1px line` border, hover border `ink`). Nav button: 38px high, 14px, `0 18px`.
 - **Round arrows** (`.round-btn`): 44px circle, `1px line` border, white, hover border `#bdbdbd`.
-- **Place tile** (`.place`): aspect 5/8, radius 20, bg `#0e1726`, photo with 0.7s zoom hover, scrim gradient, centred 20px flag disc (ring `0 0 0 1.5px #ffffffb3`), name, then spec rows (Altitude / From) above a `#ffffff2e` rule. "Coming soon" variant: 9px / 700 uppercase tracking `.16em`, opacity .7.
+- **Place tile** (`.place`): aspect 5/8, radius 20, bg `#0e1726`, photo with 0.7s zoom hover, scrim gradient, centred 20px flag disc (ring `0 0 0 1.5px #ffffffb3`), name, then spec rows (Altitude / From) above a `#ffffff2e` rule. Coming-soon destinations (Indonesia, Russia) render exactly like the others with an empty spec list; the site's `.place-soon` label exists in its CSS but is not used, so we do not add one.
 - **Why card**: 56px tile (radius 16, 48px mobile), title 15.5/600, muted subtitle.
-- **Course card** (`.course`): radius 16, `1px line` border, white, image 4/5 on `mist`, white duration tag top-left (radius 8, 12.5/600, shadow `0 4px 12px -4px #00000040`), body padding `14px 16px 16px`, title, meta list, foot with `1px line` top rule: flag + town (13px `ink-2`) left, "From ฿X" (12.5px `muted`, tabular-nums) right. Hover lifts (`translateY` + shadow, 0.35s `cubic-bezier(.2,.7,.2,1)`).
+- **Course card** (`.course`): radius 16, `1px line` border, white, image 4/5 on `mist`, white duration tag top-left (radius 8, 12.5/600, shadow `0 4px 12px -4px #00000040`), body padding `14px 16px 16px`, title, meta list, foot with `1px line` top rule: flag + town (13px `ink-2`) left, "From ฿X" (12.5px `muted`, tabular-nums) right. Hover lifts (`translateY` + shadow, 0.35s `cubic-bezier(.2,.7,.2,1)`). Below a 190px card width a container query shrinks the price to 16px and the town to 12px. Meta icons are Phosphor SVGs drawn as a CSS mask (`--ph`), flags are 18x13 with a 1px hairline ring.
 - **Reel card**: aspect 9/16, radius 16, neutral bottom scrim, country flag + label + caption in white.
-- **FAB** "Contact us": fixed bottom-right 20px, `#111`, white 13.5px / 600, 40px high pill, `1px #ffffff29` border, shadow `0 10px 24px -10px #00000080`, hover lifts 2px.
-- **Footer**: full-bleed `#0a0a0a` (trick: `box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax)`), white inverted logo (`filter: brightness(0) invert()`), bottom bar `#ffffff1f` rule and `#fff9` text.
-- **Contact dialog**: "Request a call back" / "Leave your number and we'll call you back to answer your questions." Fields: name, phone, email, activity, question. This is the model for our handoff card.
+- **FAB** "Contact us": fixed bottom-right 20px (16px mobile), `#111`, white 13.5px / 600, 40px high pill with the site's headset icon, `1px #ffffff29` border, shadow `0 10px 24px -10px #00000080`, hover lifts 2px. The finale button "Ask us anything" carries an outlined speech-bubble icon.
+- **Footer** (grid `506px repeat(3, 1fr)`, `1.4fr repeat(3, 1fr)` below 1280): full-bleed `#0a0a0a` (trick: `box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax)`), white inverted logo (`filter: brightness(0) invert()`), bottom bar `#ffffff1f` rule and `#fff9` text.
+- **Contact dialog** (native `<dialog>`, width `min(480px, 100% - 32px)`, radius 24, padding 32, backdrop `#050a148c` + blur 6): "Request a call back" / "Leave your number and we'll call you back to answer your questions." Fields: name, phone, email, activity, question; inputs 46px, radius 12, `1px line` border, focus border `ink`. Our `CallbackForm` is the shared component and the model for the handoff card.
 
 ## Chat widget (our addition, in the site's language)
 - Launcher: the FAB style, text-only label, **no icon beyond a plain chat-bubble outline or nothing**.

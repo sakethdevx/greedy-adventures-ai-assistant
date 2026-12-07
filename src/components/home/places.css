@@ -140,3 +140,8 @@ a.place:hover .place-img {
     letter-spacing: 0;
   }
 }
+
+/* The rail clips overflow, so draw the focus ring inside the tile. */
+.place:focus-visible {
+  outline-offset: -3px;
+}

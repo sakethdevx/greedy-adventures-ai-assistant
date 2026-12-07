@@ -11,9 +11,22 @@ export const CallbackRequestSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[\d\s().-]{6,20}$/, "Enter a phone number we can call, with country code"),
-  email: z.union([z.literal(""), z.email("Enter a valid email").max(200)]).optional(),
-  activity: z.string().trim().max(200).optional(),
+    .regex(/^\+?[\d\s().-]{6,20}$/, "Enter a phone number we can call, with country code")
+    .refine(
+      (v) => v.replace(/\D/g, "").length >= 7,
+      "Enter a phone number we can call, with country code",
+    ),
+  // Empty optional fields become undefined so the database stores NULL, not "".
+  email: z
+    .union([z.literal(""), z.email("Enter a valid email").max(200)])
+    .optional()
+    .transform((v) => v || undefined),
+  activity: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .transform((v) => v || undefined),
   question: z.string().trim().min(1, "Tell us what you would like to ask").max(1000),
   source: z.enum(["site", "chat"]).default("site"),
   /** Honeypot: real people never see this field, bots fill it. Must stay empty. */

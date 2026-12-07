@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { flagUrl } from "@/lib/data";
+import { flagUrl } from "@/lib/urls";
 
 /**
  * Country flag from the same CDN the real site uses (flag-icons). SVGs are served as is,

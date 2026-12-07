@@ -339,7 +339,7 @@ label {
   }
 }
 
-/* Flags: round discs on tiles, 4:3 on cards */
+/* White logo on dark backgrounds */
 .logo-invert {
   filter: brightness(0) invert();
 }

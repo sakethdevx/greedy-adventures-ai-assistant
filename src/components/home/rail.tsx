@@ -42,6 +42,7 @@ export function Rail({ label, railClassName, headClassName, heading, children }:
     el.addEventListener("scroll", measure, { passive: true });
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    Array.from(el.children).forEach((child) => ro.observe(child));
     return () => {
       el.removeEventListener("scroll", measure);
       ro.disconnect();
@@ -51,7 +52,8 @@ export function Rail({ label, railClassName, headClassName, heading, children }:
   const page = (dir: 1 | -1) => {
     const el = scroller.current;
     if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (

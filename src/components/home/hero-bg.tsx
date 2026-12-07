@@ -22,6 +22,7 @@ export function HeroBg({ src, alt }: { src: string; alt: string }) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    update(); // correct position when the page loads already scrolled (reload, back navigation)
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
