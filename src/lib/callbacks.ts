@@ -1,0 +1,24 @@
+import { z } from "zod";
+
+/**
+ * A "Request a call back" submission. The real site's only human channel is this form
+ * (name, phone, email, activity, question), so the contact dialog and the assistant's
+ * handoff card both send exactly this shape. Shared by the browser and `/api/callbacks`,
+ * which re-validates it: never trust the client copy.
+ */
+export const CallbackRequestSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name").max(100),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[\d\s().-]{6,20}$/, "Enter a phone number we can call, with country code"),
+  email: z.union([z.literal(""), z.email("Enter a valid email").max(200)]).optional(),
+  activity: z.string().trim().max(200).optional(),
+  question: z.string().trim().min(1, "Tell us what you would like to ask").max(1000),
+  source: z.enum(["site", "chat"]).default("site"),
+  /** Honeypot: real people never see this field, bots fill it. Must stay empty. */
+  website: z.string().max(0).optional(),
+});
+
+export type CallbackRequest = z.infer<typeof CallbackRequestSchema>;
+export type CallbackInput = z.input<typeof CallbackRequestSchema>;

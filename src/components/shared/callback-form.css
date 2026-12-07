@@ -1,0 +1,104 @@
+/* Call-back form fields (contact dialog and the assistant's handoff card). */
+.cb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cb-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cb-row label {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cb-row label span {
+  color: var(--muted-2);
+  font-weight: 400;
+}
+
+.cb-row input,
+.cb-row select,
+.cb-row textarea {
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 15px/1.4 var(--sans);
+  transition: border-color 0.2s;
+}
+
+.cb-row input,
+.cb-row select {
+  height: 46px;
+}
+
+.cb-row textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.cb-row input:hover,
+.cb-row select:hover,
+.cb-row textarea:hover {
+  border-color: #cfcfcf;
+}
+
+.cb-row input:focus-visible,
+.cb-row select:focus-visible,
+.cb-row textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.cb-row [aria-invalid="true"] {
+  border-color: #df2225;
+}
+
+.cb-err {
+  color: #df2225;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.cb-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.cb-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.cb-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.cb-done {
+  padding: 18px 0 4px;
+}
+
+.cb-done strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.cb-done p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
