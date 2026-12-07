@@ -5,7 +5,7 @@ import type {
   LanguageModelV4Middleware,
   LanguageModelV4StreamPart,
 } from "@ai-sdk/provider";
-import { wrapLanguageModel } from "ai";
+import { defaultSettingsMiddleware, wrapLanguageModel } from "ai";
 
 /**
  * Single place that decides which model answers the chat.
@@ -20,8 +20,25 @@ import { wrapLanguageModel } from "ai";
 
 const DEFAULT_PRIMARY = "openai/gpt-oss-120b";
 
+/**
+ * Reasoning models spend tokens thinking before they answer, and the Groq free tier allows only
+ * a few thousand tokens per minute. Keep thinking minimal; the digest already holds the facts.
+ * Each model gets the value its family accepts, so a fallback never inherits a bad setting.
+ */
+function groqWithDefaults(id: string): LanguageModelV4 {
+  const reasoningEffort = /gpt-oss/i.test(id) ? "low" : /qwen/i.test(id) ? "none" : undefined;
+  const model = groq(id);
+  if (!reasoningEffort) return model;
+  return wrapLanguageModel({
+    model,
+    middleware: defaultSettingsMiddleware({
+      settings: { providerOptions: { groq: { reasoningEffort } } },
+    }),
+  });
+}
+
 const PROVIDERS: Record<string, (modelId: string) => LanguageModelV4> = {
-  groq: (id) => groq(id),
+  groq: groqWithDefaults,
   google: (id) => google(id),
 };
 

@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 import type { ChatMessage } from "@/lib/ai/tools";
+import { PackageCards } from "./cards/package-cards";
 
 /**
  * Maps a tool to the card that renders its output. The message list looks cards up here, so
@@ -14,7 +15,7 @@ export type ToolPart = Extract<ChatPart, { type: `tool-${string}` }>;
 export type ToolCardProps<P extends ToolPart = ToolPart> = { part: P };
 
 const REGISTRY: Record<string, ComponentType<ToolCardProps<never>>> = {
-  // "tool-showPackages": PackageCards,
+  "tool-showPackages": PackageCards,
 };
 
 export function isToolPart(part: ChatPart): part is ToolPart {

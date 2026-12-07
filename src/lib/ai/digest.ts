@@ -36,18 +36,29 @@ function experienceBlock(e: Experience): string {
   ];
   for (const p of e.packages) {
     lines.push(
-      `  - ${p.id} "${p.name}" ${p.priceText} ${p.priceUnit ?? ""} (${p.currency}); includes: ${clip(p.includes.join("; "), 170)}`.replace(
+      `  - ${p.id} "${p.name}" ${p.priceText} ${p.priceUnit ?? ""}: ${clip(p.includes.join("; "), 150)}`.replace(
         /\s{2,}/g,
         " ",
       ),
     );
   }
   const { weight, age, medical, insurance } = e.policy;
+  const published = (label: string, ok: boolean, text: string | null, max: number) =>
+    ok ? `${label}: ${clip(text, max)}` : null;
+  const silent = [
+    weight.status === "stated" ? null : "weight",
+    age.status === "stated" ? null : "age",
+    medical.status === "stated" ? null : "medical",
+  ].filter(Boolean);
   lines.push(
-    `  Weight: ${weight.status === "stated" ? clip(weight.text, 240) : "NOT PUBLISHED for this package"}`,
-    `  Age: ${age.status === "stated" ? clip(age.text, 160) : "NOT PUBLISHED for this package"}`,
-    `  Medical: ${medical.status === "stated" ? clip(medical.text, 160) : "NOT PUBLISHED for this package"}`,
-    `  Insurance: ${insurance.status === "included" ? "included" : insurance.status === "not_provided" ? "NOT provided" : "not published"}`,
+    ...[
+      published("Weight", weight.status === "stated", weight.text, 200),
+      published("Age", age.status === "stated", age.text, 140),
+      published("Medical", medical.status === "stated", medical.text, 120),
+    ]
+      .filter((l): l is string => Boolean(l))
+      .map((l) => `  ${l}`),
+    `  Insurance: ${insurance.status === "included" ? "included" : insurance.status === "not_provided" ? "NOT provided" : "not published"}.${silent.length ? ` NOT PUBLISHED: ${silent.join(", ")}.` : ""}`,
   );
   return lines.join("\n");
 }
@@ -60,7 +71,9 @@ export function buildDigest(): string {
   const live = site.destinations.filter((d) => d.status === "live");
   const soon = site.destinations.filter((d) => d.status === "coming_soon");
   const { terms, cancellations, payment, contact } = site.policies;
-  const cancelSummary = cancellations.sections.find((s) => s.heading === "Summary");
+  const cancelSection = (prefix: string, max: number) =>
+    clip(cancellations.sections.find((s) => s.heading.startsWith(prefix))?.body ?? null, max);
+  const rules = [...new Set(site.conflicts.map((c) => c.rule))];
 
   const parts = [
     `SOURCE: greedyadventures.com, scraped ${site.meta.scrapedAt.slice(0, 10)}. Prices are per person in the currency published, never converted.`,
@@ -73,7 +86,7 @@ export function buildDigest(): string {
     "GENERAL TERMS (a package's own published limits override these; the operator's decision on the day is final):",
     `  Tandem weight limit ${terms.tandemMaxKg ?? "n/a"} kg and minimum age ${terms.tandemMinAge ?? "n/a"} in the Terms. Heart or respiratory conditions, recent surgery, pregnancy and regular medication must be declared. No alcohol or drugs.`,
     `PAYMENT: ${clip(payment, 260)}`,
-    `CANCELLATIONS: ${clip(cancelSummary?.body ?? null, 520)}`,
+    `CANCELLATIONS (summary; full text at the cancellations page): weather: ${cancelSection("1.", 230)} Single-day activities: ${cancelSection("3.", 200)} Courses: ${cancelSection("4.", 150)} No-show: ${cancelSection("7.", 110)}`,
     `CONTACT: ${
       contact.phone || contact.email
         ? [contact.phone, contact.email].filter(Boolean).join(", ")
@@ -81,7 +94,13 @@ export function buildDigest(): string {
     }`,
     "",
     "KNOWN CONFLICTS AND GAPS IN THE SOURCE DATA (say so plainly, never pick silently):",
-    ...site.conflicts.map((c) => `  - ${c.summary} Rule: ${c.rule}`),
+    ...site.conflicts.map((c) => {
+      // Long value lists repeat what the experience blocks above already say.
+      const values = c.values.join(" | ");
+      return `  - ${c.summary}${values && values.length <= 160 ? ` [${values}]` : ""}`;
+    }),
+    "HOW TO HANDLE THEM:",
+    ...rules.map((r) => `  - ${r}`),
   ];
 
   cached = parts.join("\n");

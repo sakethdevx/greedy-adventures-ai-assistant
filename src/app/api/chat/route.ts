@@ -63,8 +63,9 @@ export async function POST(request: Request) {
     tools,
     // Low temperature and one tool at a time keep tool calls well-formed.
     temperature: 0.2,
-    // gpt-oss reasons before answering: "low" keeps replies fast and inside the free token budget.
-    providerOptions: { groq: { parallelToolCalls: false, reasoningEffort: "low" } },
+    providerOptions: { groq: { parallelToolCalls: false } },
+    // Bounds each request's token estimate against the free tier's tokens-per-minute limit.
+    maxOutputTokens: 700,
     stopWhen: isStepCount(4),
     maxRetries: 1,
   });
