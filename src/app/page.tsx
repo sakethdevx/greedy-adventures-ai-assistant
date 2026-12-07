@@ -1,6 +1,7 @@
 import { Experiences, Learn } from "@/components/home/courses";
 import { Hero } from "@/components/home/hero";
 import { Places } from "@/components/home/places";
+import { Reels } from "@/components/home/reels";
 import { Why } from "@/components/home/why";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <Why />
         <Experiences />
         <Learn />
+        <Reels />
       </main>
     </>
   );
