@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero";
+import { Places } from "@/components/home/places";
 
 export default function Home() {
   return (
@@ -7,7 +8,9 @@ export default function Home() {
         Skip to content
       </a>
       <Hero />
-      <main id="main" />
+      <main id="main">
+        <Places />
+      </main>
     </>
   );
 }

@@ -1,0 +1,142 @@
+/* "Where to next?" values from the live site's CSS. */
+.places-block {
+  margin-top: 72px;
+}
+
+.places-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: var(--head-gap);
+}
+
+.places {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.places::-webkit-scrollbar {
+  display: none;
+}
+
+.place {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  aspect-ratio: 5 / 8;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0e1726;
+  color: #fff;
+  scroll-snap-align: start;
+}
+
+.place-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+a.place:hover .place-img {
+  transform: scale(1.05);
+}
+
+.place::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#060a1200 42%, #060a12b8 70%, #060a12f5 100%);
+}
+
+.place-body {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  text-align: center;
+}
+
+.place-flag {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #ffffffb3;
+  object-fit: cover;
+}
+
+.place-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.place-spec {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 8px;
+  justify-content: space-between;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff2e;
+  text-align: left;
+}
+
+.place-spec div:last-child {
+  text-align: right;
+}
+
+.place-spec dt {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.place-spec dd {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .places {
+    grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  }
+}
+
+@media (max-width: 600px) {
+  .places {
+    grid-auto-columns: 44%;
+  }
+
+  .place-body {
+    right: 10px;
+    left: 10px;
+  }
+
+  .place-spec dd {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
