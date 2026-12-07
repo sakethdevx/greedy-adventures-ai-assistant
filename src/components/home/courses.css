@@ -1,0 +1,216 @@
+/* Experience and course cards: values from the live site's CSS. */
+.courses {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(calc((100% - 4 * var(--gap)) / 5), 204px);
+  gap: var(--gap);
+  margin: calc(var(--head-gap) - 8px) -4px 0;
+  padding: 8px 4px 16px;
+  overflow-x: auto;
+  outline-offset: 4px;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 4px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.courses::-webkit-scrollbar {
+  display: none;
+}
+
+.course {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  scroll-snap-align: start;
+  container: course / inline-size;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+
+.course:hover,
+.course:focus-visible {
+  border-color: #0000;
+  box-shadow: 0 18px 36px -18px #00000059;
+  transform: translateY(-4px);
+}
+
+.course-img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.course-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.course:hover .course-img img {
+  transform: scale(1.06);
+}
+
+.course-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px -4px #00000040;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.course-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+}
+
+.course h3 {
+  display: -webkit-box;
+  min-height: 2.6em;
+  overflow: hidden;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.course-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: calc(2.7em + 4px);
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.course-meta > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.course-meta .fit,
+.course-loc .fit {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Phosphor icons are drawn as a CSS mask so they take the text colour. */
+.ph {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--ph) center / contain no-repeat;
+  mask: var(--ph) center / contain no-repeat;
+}
+
+.course-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.course-price {
+  flex: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.course-price strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.course-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 25.2px;
+  color: var(--ink-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.course-loc .flag {
+  flex: none;
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #00000014;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .courses {
+    grid-auto-columns: min(calc((100% - 3 * var(--gap)) / 4), 204px);
+  }
+}
+
+@media (max-width: 960px) {
+  .courses {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+
+@media (max-width: 760px) {
+  .courses {
+    grid-auto-columns: min(56%, 200px);
+  }
+}
+
+/* Narrow cards (phones): the site shrinks the price and town so both fit on one line. */
+@container course (max-width: 190px) {
+  .course .course-foot {
+    gap: 6px;
+  }
+
+  .course .course-price strong {
+    font-size: 16px;
+  }
+
+  .course .course-loc {
+    gap: 5px;
+    height: 22.4px;
+    font-size: 12px;
+  }
+}
