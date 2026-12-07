@@ -86,8 +86,10 @@ export function buildBookingCard(input: {
   const prefillNotes: string[] = [];
   let travelDate: string | null = null;
   if (input.travelDate) {
-    if (isBookableDate(input.travelDate)) travelDate = input.travelDate;
-    else {
+    // The picker offers tomorrow onwards, so prefill by the same rule (the server alone tolerates today).
+    if (isBookableDate(input.travelDate) && input.travelDate >= bookableWindow().min) {
+      travelDate = input.travelDate;
+    } else {
       const { min, max } = bookableWindow();
       prefillNotes.push(
         `The date ${input.travelDate} was not used: bookable dates run from ${min} to ${max}. Ask the person to pick a date in the form.`,

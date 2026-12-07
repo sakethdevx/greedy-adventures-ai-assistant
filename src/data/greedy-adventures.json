@@ -108,8 +108,16 @@
       "difficulty": null,
       "altitudeFt": null,
       "freefallSecondsApprox": null,
-      "facts": ["Palm Dropzone, Dubai", "Photos and edited video", "4 hours"],
-      "factIcons": ["map-pin", "camera", "clock"],
+      "facts": [
+        "Palm Dropzone, Dubai",
+        "Photos and edited video",
+        "4 hours"
+      ],
+      "factIcons": [
+        "map-pin",
+        "camera",
+        "clock"
+      ],
       "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/c3792264-83ad-49ca-9124-ff64156dbbc6",
       "cardImageAlt": "Arms out in freefall with Palm Jumeirah below",
       "summary": "See Palm Jumeirah from freefall on a tandem skydive with an instructor. The Photos & Video package brings together the jump, photographs and an edited film of the experience.",
@@ -326,8 +334,16 @@
       "difficulty": "Easy",
       "altitudeFt": 13000,
       "freefallSecondsApprox": 60,
-      "facts": ["13,000 ft", "60s freefall", "No prior experience"],
-      "factIcons": ["mountains", "timer", "shield-check"],
+      "facts": [
+        "13,000 ft",
+        "60s freefall",
+        "No prior experience"
+      ],
+      "factIcons": [
+        "mountains",
+        "timer",
+        "shield-check"
+      ],
       "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c",
       "cardImageAlt": "",
       "summary": "Experience a tandem skydive over the Gulf of Thailand in Pattaya / Rayong. Explore the itinerary and choose ECO, Deluxe or VIP media coverage.",
@@ -441,7 +457,10 @@
         "Safety briefing and aircraft ascent",
         "Certificate"
       ],
-      "notIncluded": ["Media coverage outside your selected package", "Optional Bangkok pickup"],
+      "notIncluded": [
+        "Media coverage outside your selected package",
+        "Optional Bangkok pickup"
+      ],
       "faqs": [
         {
           "question": "Where does the activity take place?",
@@ -493,7 +512,11 @@
           "currency": "THB",
           "priceUnit": "per person",
           "priceText": "฿9,500",
-          "includes": ["Tandem jump from 13,000 feet", "Certificate", "Insurance"],
+          "includes": [
+            "Tandem jump from 13,000 feet",
+            "Certificate",
+            "Insurance"
+          ],
           "badge": null,
           "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/cab33f6e-b8d9-47d1-ab6e-1d90def38a76"
         },
@@ -567,8 +590,18 @@
       "difficulty": null,
       "altitudeFt": 10000,
       "freefallSecondsApprox": null,
-      "facts": ["Mount Abu / Abu Road", "About 10,000 ft", "Two filming options", "3–4 hours"],
-      "factIcons": ["map-pin", "airplane", "camera", "clock"],
+      "facts": [
+        "Mount Abu / Abu Road",
+        "About 10,000 ft",
+        "Two filming options",
+        "3–4 hours"
+      ],
+      "factIcons": [
+        "map-pin",
+        "airplane",
+        "camera",
+        "clock"
+      ],
       "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f6240ed8-204e-4df2-989d-34694b2378e6",
       "cardImageAlt": "Tandem freefall above Mount Abu",
       "summary": "Experience a tandem skydive above the Aravalli landscape at Abu Road, near Mount Abu. Choose instructor handcam video or a separate outside cameraman, with the briefing, equipment and tandem jump included.",
@@ -726,7 +759,9 @@
         "Freefall, parachute descent and landing",
         "First-jump certificate"
       ],
-      "notIncluded": ["Participant insurance"],
+      "notIncluded": [
+        "Participant insurance"
+      ],
       "faqs": [
         {
           "question": "Do beginners need experience or training?",
@@ -872,7 +907,12 @@
         "Three filming packages",
         "3 hours"
       ],
-      "factIcons": ["mountains", "airplane", "camera", "clock"],
+      "factIcons": [
+        "mountains",
+        "airplane",
+        "camera",
+        "clock"
+      ],
       "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7",
       "cardImageAlt": "Tandem pair in freefall with snow-covered mountains behind them",
       "summary": "Skydive above Pokhara with views of Phewa Lake and the Annapurna range. Choose a tandem filming package, with an instructor, equipment and return transfers within Pokhara included in the published vendor offer.",
@@ -1156,8 +1196,18 @@
       "difficulty": "Moderate",
       "altitudeFt": 13000,
       "freefallSecondsApprox": null,
-      "facts": ["25 Jumps", "USPA A License", "13,000 ft", "Equipment Included"],
-      "factIcons": ["parachute", "graduation-cap", "mountains", "backpack"],
+      "facts": [
+        "25 Jumps",
+        "USPA A License",
+        "13,000 ft",
+        "Equipment Included"
+      ],
+      "factIcons": [
+        "parachute",
+        "graduation-cap",
+        "mountains",
+        "backpack"
+      ],
       "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d",
       "cardImageAlt": "A solo student skydiver in freefall above the Pattaya coastline",
       "summary": "Train toward your first skydiving license in Pattaya, Thailand. Start with ground training and instructor-led freefall training jumps, then work toward the required jumps, canopy control, packing knowledge, exams and instructor sign-offs.",
@@ -1392,8 +1442,18 @@
       "difficulty": "Easy",
       "altitudeFt": 13000,
       "freefallSecondsApprox": null,
-      "facts": ["7 Jumps", "Equipment Included", "13,000 ft", "Instructor Assisted"],
-      "factIcons": ["parachute", "backpack", "mountains", "shield-check"],
+      "facts": [
+        "7 Jumps",
+        "Equipment Included",
+        "13,000 ft",
+        "Instructor Assisted"
+      ],
+      "factIcons": [
+        "parachute",
+        "backpack",
+        "mountains",
+        "shield-check"
+      ],
       "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e",
       "cardImageAlt": "A student skydiver in freefall with two instructors above the Pattaya coastline",
       "summary": "Start your student skydiving journey with the Accelerated Freefall course in Pattaya, Thailand. Begin with ground training, then progress through AFF levels 1–7 with instructor-led jumps, briefings and feedback.",
@@ -1922,13 +1982,19 @@
     {
       "id": "price-nepal-tile-vs-package",
       "summary": "Nepal: homepage tile \"From\" price differs from the cheapest package price.",
-      "values": ["US$400 (homepage tile)", "$750 (Tandem Skydive — Pokhara, Nepal, Deluxe)"],
+      "values": [
+        "US$400 (homepage tile)",
+        "$750 (Tandem Skydive — Pokhara, Nepal, Deluxe)"
+      ],
       "rule": "Quote the package-level price and flag the tile; never pick silently."
     },
     {
       "id": "altitude-nepal-tile-vs-package",
       "summary": "Nepal: homepage tile altitude differs from the package page.",
-      "values": ["10,000 ft (homepage tile)", "13,000 ft (package page)"],
+      "values": [
+        "10,000 ft (homepage tile)",
+        "13,000 ft (package page)"
+      ],
       "rule": "Quote the package page and flag the discrepancy."
     },
     {
@@ -1943,7 +2009,10 @@
     {
       "id": "price-dubai-tile-vs-package",
       "summary": "Dubai: homepage tile \"From\" price differs from the cheapest package price.",
-      "values": ["AED 2,199 (homepage tile)", "AED 2,749 (Palm Tandem Skydive, Photos & Video)"],
+      "values": [
+        "AED 2,199 (homepage tile)",
+        "AED 2,749 (Palm Tandem Skydive, Photos & Video)"
+      ],
       "rule": "Quote the package-level price and flag the tile; never pick silently."
     },
     {
@@ -1992,7 +2061,10 @@
     {
       "id": "not-bookable",
       "summary": "Some destinations list no experiences.",
-      "values": ["Indonesia (Indonesia)", "Russia (Russia)"],
+      "values": [
+        "Indonesia (Indonesia)",
+        "Russia (Russia)"
+      ],
       "rule": "Say 'coming soon, not bookable' and offer a callback."
     },
     {

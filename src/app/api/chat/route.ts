@@ -17,6 +17,11 @@ export const maxDuration = 30;
 
 const MAX_MESSAGES = 30;
 const MAX_USER_TEXT = 1000;
+const MAX_ASSISTANT_TEXT = 4000;
+/** Whole request, tool outputs included (cards send their data back with the history). */
+const MAX_BODY_CHARS = 120_000;
+/** Only the most recent turns reach the model: keeps each request inside the token budget. */
+const MAX_MODEL_MESSAGES = 12;
 
 const BodySchema = z.object({ messages: z.array(z.unknown()).min(1).max(MAX_MESSAGES) });
 
@@ -26,10 +31,16 @@ const json = (status: number, error: string, message: string) =>
 export async function POST(request: Request) {
   const limited = rateLimit(`chat:${clientIp(request)}`, { limit: 20, windowMs: 60_000 });
   if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
+  // A global ceiling on top of the per-IP one, to protect the free model quota.
+  const global = rateLimit("chat:global", { limit: 120, windowMs: 60_000 });
+  if (!global.ok) return tooManyRequests(global.retryAfterSec);
 
   let body: unknown;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_CHARS)
+      return json(413, "too_large", "That conversation is too long.");
+    body = JSON.parse(raw);
   } catch {
     return json(400, "bad_request", "Request body must be JSON.");
   }
@@ -48,18 +59,23 @@ export async function POST(request: Request) {
 
   // Cap what a person can type; the model never sees an oversized prompt.
   for (const m of messages) {
-    if (m.role !== "user") continue;
+    const cap = m.role === "user" ? MAX_USER_TEXT : MAX_ASSISTANT_TEXT;
     for (const part of m.parts) {
-      if (part.type === "text" && part.text.length > MAX_USER_TEXT) {
+      if (part.type === "text" && part.text.length > cap) {
         return json(400, "too_long", `Please keep each message under ${MAX_USER_TEXT} characters.`);
       }
     }
   }
 
+  // Keep the latest turns, starting at a user message so no tool call loses its context.
+  let recent = messages.slice(-MAX_MODEL_MESSAGES);
+  const firstUser = recent.findIndex((m) => m.role === "user");
+  if (firstUser > 0) recent = recent.slice(firstUser);
+
   const result = streamText({
     model: getChatModel(),
     instructions: buildInstructions(),
-    messages: await convertToModelMessages(messages, { tools }),
+    messages: await convertToModelMessages(recent, { tools }),
     tools,
     // Low temperature and one tool at a time keep tool calls well-formed.
     temperature: 0.2,

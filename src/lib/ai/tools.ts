@@ -86,7 +86,7 @@ export const showPackages = tool({
     // quote the package price and flag the difference.
     const slugs = new Set(matches.map((m) => m.experience.destinationSlug));
     const notes = site.conflicts
-      .filter((c) => c.id.endsWith("tile-vs-package") && [...slugs].some((s) => c.id.includes(s)))
+      .filter((c) => [...slugs].some((s) => c.id === `price-${s}-tile-vs-package`))
       .map((c) => `${c.summary} ${c.rule}`);
 
     return {

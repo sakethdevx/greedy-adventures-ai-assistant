@@ -42,10 +42,19 @@ export function rateLimit(
   return { ok: true, retryAfterSec: 0 };
 }
 
-/** Best-effort client address. On Vercel `x-forwarded-for` is set by the platform. */
+/**
+ * Best-effort client address. On Vercel the platform sets `x-real-ip` and overwrites any
+ * `x-forwarded-for` the client sent, so those are trusted first. Locally anything goes, which
+ * is fine: this is a cost guard for a demo, not authentication.
+ */
 export function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "unknown";
+  const h = request.headers;
+  return (
+    h.get("x-real-ip")?.trim() ||
+    h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown"
+  );
 }
 
 /** A 429 response with Retry-After, shared by every route. */

@@ -1,7 +1,12 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { bookings, packages, type BookingRow } from "@/db/schema";
-import { BookingRequestSchema, bookingTotal, type BookingConfirmation } from "@/lib/booking";
+import {
+  BookingRequestSchema,
+  bookingTotal,
+  type BookingConfirmation,
+  type BookingRequest,
+} from "@/lib/booking";
 import { evaluateEligibility, type EligibilityPolicy } from "@/lib/eligibility";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
@@ -74,7 +79,7 @@ export async function POST(request: Request) {
 
     // A repeat of an earlier Confirm (double click, retry after a lost response).
     const existing = await findByKey(req.idempotencyKey);
-    if (existing) return Response.json(existing, { status: 200 });
+    if (existing) return repeat(existing, req);
 
     const [pkg] = await db.select().from(packages).where(eq(packages.id, req.packageId)).limit(1);
     if (!pkg) return fail(404, "package_not_found");
@@ -118,10 +123,13 @@ export async function POST(request: Request) {
         if (row) return Response.json(confirmation(row, pkg, false), { status: 201 });
         // Lost a race with an identical Confirm: return the winner.
         const winner = await findByKey(req.idempotencyKey);
-        if (winner) return Response.json(winner, { status: 200 });
+        if (winner) return repeat(winner, req);
       } catch (error) {
-        // A reference collision (about 1 in 900 million): try a new one.
         if (!isUniqueViolation(error)) throw error;
+        // Either a concurrent identical Confirm won, or the reference collided (about 1 in
+        // 900 million). Return the winner if there is one, otherwise try a new reference.
+        const winner = await findByKey(req.idempotencyKey);
+        if (winner) return repeat(winner, req);
       }
     }
     return fail(503, "try_again");
@@ -131,7 +139,29 @@ export async function POST(request: Request) {
   }
 }
 
-async function findByKey(key: string): Promise<BookingConfirmation | null> {
+/**
+ * A repeated key must mean the same booking. If the details differ, the key was reused for a
+ * different request: refuse instead of showing someone another booking's data.
+ */
+function repeat(stored: StoredBooking, req: BookingRequest): Response {
+  const same =
+    stored.confirmation.packageId === req.packageId &&
+    stored.confirmation.travelDate === req.travelDate &&
+    stored.confirmation.participants === req.participants &&
+    stored.leadEmail === req.lead.email &&
+    stored.leadPhone === req.lead.phone;
+  return same
+    ? Response.json(stored.confirmation, { status: 200 })
+    : fail(409, "idempotency_key_reused");
+}
+
+interface StoredBooking {
+  confirmation: BookingConfirmation;
+  leadEmail: string;
+  leadPhone: string;
+}
+
+async function findByKey(key: string): Promise<StoredBooking | null> {
   const db = getDb();
   const [row] = await db
     .select({ booking: bookings, name: packages.name, experienceTitle: packages.experienceTitle })
@@ -139,5 +169,11 @@ async function findByKey(key: string): Promise<BookingConfirmation | null> {
     .innerJoin(packages, eq(packages.id, bookings.packageId))
     .where(eq(bookings.idempotencyKey, key))
     .limit(1);
-  return row ? confirmation(row.booking, row, true) : null;
+  return row
+    ? {
+        confirmation: confirmation(row.booking, row, true),
+        leadEmail: row.booking.leadEmail,
+        leadPhone: row.booking.leadPhone,
+      }
+    : null;
 }
