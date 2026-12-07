@@ -108,6 +108,11 @@ export const ExperienceSchema = z.object({
   altitudeFt: z.number().int().nullable(),
   freefallSecondsApprox: z.number().int().nullable(),
   facts: z.array(z.string()),
+  /** Phosphor icon name for each fact (same order as `facts`), null when the page shows none. */
+  factIcons: z.array(z.string().nullable()),
+  /** Image and alt used by this experience's card on the real homepage (differs from the page hero). */
+  cardImageUrl: url,
+  cardImageAlt: z.string(),
   summary: z.string().nullable(),
   description: z.string().nullable(),
   heroImageUrl: url.nullable(),

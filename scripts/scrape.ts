@@ -34,7 +34,8 @@ const UA = "greedy-adventures-takehome-scraper";
 const RAW_DIR = "data/raw";
 const OUT_FILE = "src/data/greedy-adventures.json";
 const PAGE_DELAY_MS = 600;
-const FLAG_BASE = "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1";
+const FLAG_BASE = "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags";
+const ICON_BASE = "https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular";
 
 const argv = new Set(process.argv.slice(2));
 const CACHED = argv.has("--cached");
@@ -150,6 +151,8 @@ interface HomeCourse {
   slug: string;
   href: string;
   category: "tandem" | "course";
+  imageUrl: string;
+  imageAlt: string;
 }
 
 function parseHome(html: string) {
@@ -201,7 +204,14 @@ function parseHome(html: string) {
     const cards = target ? $(`[id="${target}"] a.course`) : section.find("a.course");
     cards.each((_, a) => {
       const href = $(a).attr("href") ?? "";
-      courses.push({ slug: href.split("/").filter(Boolean).pop() ?? "", href, category });
+      const img = $(a).find(".course-img img").first();
+      courses.push({
+        slug: href.split("/").filter(Boolean).pop() ?? "",
+        href,
+        category,
+        imageUrl: requireMedia(img.attr("src"), `card image ${href}`),
+        imageAlt: norm(img.attr("alt") ?? ""),
+      });
     });
   }
   if (courses.length === 0) fail("no course cards found on the homepage");
@@ -361,7 +371,7 @@ function parsePolicy(
 function parseExperiencePage(
   html: string,
   pagePath: string,
-  meta: { destinationSlug: string; category: "tandem" | "course" },
+  meta: { destinationSlug: string; category: "tandem" | "course"; cardImageUrl: string; cardImageAlt: string },
 ): Experience {
   const $ = load(html);
   const main = $("main[data-page-experience]");
@@ -374,9 +384,10 @@ function parseExperiencePage(
     .not(".dot")
     .map((_, s) => text($, $(s)))
     .get();
-  const facts = main
-    .find("ul.facts .f-num")
-    .map((_, s) => norm($(s).text()))
+  const factItems = main.find("ul.facts > li");
+  const facts = factItems.map((_, li) => norm($(li).find(".f-num").text())).get();
+  const factIcons = factItems
+    .map((_, li) => /regular\/([a-z0-9-]+)\.svg/.exec($(li).find(".ph").attr("style") ?? "")?.[1] ?? null)
     .get();
 
   // Gallery: every photo from the viewer strip, plus the hero video when present.
@@ -522,6 +533,9 @@ function parseExperiencePage(
     altitudeFt: altitude ? Number(altitude[1].replace(/,/g, "")) : null,
     freefallSecondsApprox: freefall ? Number(freefall[1]) : null,
     facts,
+    factIcons,
+    cardImageUrl: meta.cardImageUrl,
+    cardImageAlt: meta.cardImageAlt,
     summary: norm($('meta[name="description"]').attr("content") ?? "") || null,
     description: norm(main.find("p.exp-intro").text()) || null,
     heroImageUrl,
@@ -828,6 +842,8 @@ async function main() {
       parseExperiencePage(await getPage(pagePath), pagePath, {
         destinationSlug: pagePath.split("/")[2],
         category: card.category,
+        cardImageUrl: card.imageUrl,
+        cardImageAlt: card.imageAlt,
       }),
     );
   }
@@ -881,7 +897,14 @@ async function main() {
   const urls = new Set<string>();
   collectMediaUrls(base, urls);
   const flagCodes = new Set([...destinations.map((d) => d.countryCode), ...home.reels.map((r) => r.countryCode)]);
-  flagCodes.forEach((cc) => urls.add(`${FLAG_BASE}/${cc.toLowerCase()}.svg`));
+  // Flags (square for tiles and reels, 4:3 for cards) and Phosphor icons are derived by the UI, not stored.
+  flagCodes.forEach((cc) => {
+    urls.add(`${FLAG_BASE}/1x1/${cc.toLowerCase()}.svg`);
+    urls.add(`${FLAG_BASE}/4x3/${cc.toLowerCase()}.svg`);
+  });
+  new Set(experiences.flatMap((e) => e.factIcons.filter((i): i is string => !!i))).forEach((name) =>
+    urls.add(`${ICON_BASE}/${name}.svg`),
+  );
   const urlList = [...urls].sort();
 
   let mediaCheck: SiteData["meta"]["mediaCheck"];

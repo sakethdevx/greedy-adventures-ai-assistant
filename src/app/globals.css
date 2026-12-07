@@ -1,26 +1,345 @@
 @import "tailwindcss";
 
+/*
+ * Tokens and shared primitives from the live greedyadventures.com CSS.
+ * Source of truth: .claude/skills/brand-guardrail/references/design-tokens.md
+ * Section styles live next to their components (src/components/home/*.css).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #111;
+  --ink-2: #2b2b2b;
+  --muted: #6b6b6b;
+  --muted-2: #8a8a8a;
+  --mist: #f3f4f6;
+  --line: #e7e7e7;
+  --dark: #111;
+  --star: #f5b400;
+  --sky: #2f7fe0;
+  --wrap: 1200px;
+  --gap: 16px;
+  --head-gap: 24px;
+  --sans: var(--font-inter), system-ui, sans-serif;
+  --display: var(--font-league-gothic), "Oswald", "Arial Narrow", sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (max-width: 600px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gap: 12px;
   }
 }
 
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-star: var(--star);
+  --color-sky: var(--sky);
+  --font-sans: var(--sans);
+  --font-display: var(--display);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+a,
+button,
+summary,
+label {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Skip link */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform 0.2s;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 48px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Section headings: League Gothic, uppercase (the site overrides its Inter heading rule) */
+.h2,
+.places-head h2 {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: 54px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.places-head h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 960px) {
+  .h2,
+  .places-head h2 {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .h2,
+  .places-head h2 {
+    font-size: 40px;
+  }
+}
+
+.block {
+  display: block;
+  margin-top: 104px;
+}
+
+@media (max-width: 600px) {
+  .block {
+    margin-top: 80px;
+  }
+}
+
+.block-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (max-width: 600px) {
+  .block-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Buttons: pill, 46px, with the text-roll hover */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    scale 0.15s ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:not(:disabled):active {
+  scale: 0.96;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn-glass {
+  background: #ffffff40;
+  color: #fff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.btn-glass:hover {
+  background: #ffffff57;
+}
+
+.btn-dark {
+  background: var(--dark);
+  color: #fff;
+}
+
+.btn-dark:hover {
+  background: #000;
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-light:hover {
+  border-color: var(--ink);
+}
+
+.btn-nav {
+  height: 38px;
+  margin-left: auto;
+  padding: 0 18px;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.3;
+}
+
+.roll-text {
+  display: block;
+}
+
+.roll::after {
+  content: attr(data-label) / "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.roll-text,
+.roll::after {
+  transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) {
+  .btn:hover .roll-text,
+  .btn:hover .roll::after {
+    transform: translateY(-100%);
+  }
+}
+
+.btn:focus-visible .roll-text,
+.btn:focus-visible .roll::after {
+  transform: translateY(-100%);
+}
+
+/* Round prev/next buttons */
+.reel-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    opacity 0.2s;
+}
+
+.round-btn:hover {
+  border-color: #bdbdbd;
+}
+
+.round-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.round-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 600px) {
+  .reel-nav {
+    display: none;
+  }
+}
+
+/* Flags: round discs on tiles, 4:3 on cards */
+.logo-invert {
+  filter: brightness(0) invert();
 }

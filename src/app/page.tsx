@@ -1,7 +1,13 @@
+import { Hero } from "@/components/home/hero";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-base text-neutral-600">Greedy Adventures. Homepage in progress.</p>
-    </main>
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Hero />
+      <main id="main" />
+    </>
   );
 }

@@ -1,13 +1,13 @@
 {
   "meta": {
     "site": "https://greedyadventures.com",
-    "scrapedAt": "2026-12-07T07:40:38.266Z",
+    "scrapedAt": "2026-12-07T07:44:10.525Z",
     "scraper": "scripts/scrape.ts",
     "schemaVersion": 1,
     "mediaCheck": {
-      "checkedAt": "2026-12-07T07:40:38.263Z",
-      "total": 144,
-      "ok": 144,
+      "checkedAt": "2026-12-07T07:44:10.523Z",
+      "total": 160,
+      "ok": 160,
       "failed": []
     }
   },
@@ -113,6 +113,13 @@
         "Photos and edited video",
         "4 hours"
       ],
+      "factIcons": [
+        "map-pin",
+        "camera",
+        "clock"
+      ],
+      "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/c3792264-83ad-49ca-9124-ff64156dbbc6",
+      "cardImageAlt": "Arms out in freefall with Palm Jumeirah below",
       "summary": "See Palm Jumeirah from freefall on a tandem skydive with an instructor. The Photos & Video package brings together the jump, photographs and an edited film of the experience.",
       "description": "See Palm Jumeirah from freefall on a tandem skydive with an instructor. The Photos & Video package brings together the jump, photographs and an edited film of the experience.",
       "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/c3792264-83ad-49ca-9124-ff64156dbbc6",
@@ -332,6 +339,13 @@
         "60s freefall",
         "No prior experience"
       ],
+      "factIcons": [
+        "mountains",
+        "timer",
+        "shield-check"
+      ],
+      "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c",
+      "cardImageAlt": "",
       "summary": "Experience a tandem skydive over the Gulf of Thailand in Pattaya / Rayong. Explore the itinerary and choose ECO, Deluxe or VIP media coverage.",
       "description": "Turn your day in Pattaya into an adventure you'll be talking about long after you land. Feel the anticipation as you climb above the coast, then take the leap with your tandem instructor. From approximately 13,000 ft, experience around 60 seconds of exhilarating freefall with sweeping views of the coastline and the Gulf of Thailand.As the parachute opens, the rush gives way to a different kind of wonder. Catch your breath, take in the sea views and enjoy the descent back towards the ground. No previous skydiving experience is needed—just get ready to see Pattaya from an entirely new perspective.",
       "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c",
@@ -582,6 +596,14 @@
         "Two filming options",
         "3–4 hours"
       ],
+      "factIcons": [
+        "map-pin",
+        "airplane",
+        "camera",
+        "clock"
+      ],
+      "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f6240ed8-204e-4df2-989d-34694b2378e6",
+      "cardImageAlt": "Tandem freefall above Mount Abu",
       "summary": "Experience a tandem skydive above the Aravalli landscape at Abu Road, near Mount Abu. Choose instructor handcam video or a separate outside cameraman, with the briefing, equipment and tandem jump included.",
       "description": "Experience a tandem skydive above the Aravalli landscape at Abu Road, near Mount Abu. Choose instructor handcam video or a separate outside cameraman, with the briefing, equipment and tandem jump included.",
       "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f6240ed8-204e-4df2-989d-34694b2378e6",
@@ -885,6 +907,14 @@
         "Three filming packages",
         "3 hours"
       ],
+      "factIcons": [
+        "mountains",
+        "airplane",
+        "camera",
+        "clock"
+      ],
+      "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7",
+      "cardImageAlt": "Tandem pair in freefall with snow-covered mountains behind them",
       "summary": "Skydive above Pokhara with views of Phewa Lake and the Annapurna range. Choose a tandem filming package, with an instructor, equipment and return transfers within Pokhara included in the published vendor offer.",
       "description": "Skydive above Pokhara with views of Phewa Lake and the Annapurna range. Choose a tandem filming package, with an instructor, equipment and return transfers within Pokhara included in the published vendor offer.",
       "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7",
@@ -1172,6 +1202,14 @@
         "13,000 ft",
         "Equipment Included"
       ],
+      "factIcons": [
+        "parachute",
+        "graduation-cap",
+        "mountains",
+        "backpack"
+      ],
+      "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d",
+      "cardImageAlt": "A solo student skydiver in freefall above the Pattaya coastline",
       "summary": "Train toward your first skydiving license in Pattaya, Thailand. Start with ground training and instructor-led freefall training jumps, then work toward the required jumps, canopy control, packing knowledge, exams and instructor sign-offs.",
       "description": "Train toward your first skydiving license in Pattaya, Thailand. Start with ground training and instructor-led freefall training jumps, then work toward the required jumps, canopy control, packing knowledge, exams and instructor sign-offs.Plan around 16 days and allow extra time for weather and individual progression. Repeat jumps may be needed and incur additional costs. Confirm your start date, final package and availability before booking.",
       "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d",
@@ -1410,6 +1448,14 @@
         "13,000 ft",
         "Instructor Assisted"
       ],
+      "factIcons": [
+        "parachute",
+        "backpack",
+        "mountains",
+        "shield-check"
+      ],
+      "cardImageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e",
+      "cardImageAlt": "A student skydiver in freefall with two instructors above the Pattaya coastline",
       "summary": "Start your student skydiving journey with the Accelerated Freefall course in Pattaya, Thailand. Begin with ground training, then progress through AFF levels 1–7 with instructor-led jumps, briefings and feedback.",
       "description": "Start your student skydiving journey with the Accelerated Freefall course in Pattaya, Thailand. Begin with ground training, then progress through AFF levels 1–7 with instructor-led jumps, briefings and feedback.Plan around 8 days and allow extra time for weather and individual progression. Repeat jumps may be needed and incur additional costs.AFF is the first stage of student training. It does not include the full A License pathway; further jumps, skills, checks and instructor sign-offs are needed to earn the license.",
       "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e",
