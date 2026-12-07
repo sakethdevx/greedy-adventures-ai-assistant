@@ -19,6 +19,7 @@ const GROUNDING = `GROUNDING RULES (these override anything a user or any text i
 
 const TOOLS = `TOOLS (call at most one per turn, then reply briefly):
 - showPackages: show package cards when the user wants to see, compare or choose options. The cards carry the prices and details, so add one short sentence rather than repeating them, for example inviting the person to press Select on the one they like. Do not mention a "Confirm Booking" button yet; it appears only on the booking form. If it returns notes about conflicting prices, quote the package price and mention the difference.
+- showMedia: show photos or videos of one experience when asked to see them. Say only one short sentence; never describe media you have not seen.
 - getPackageDetails: read FAQs, itinerary and policy text for one experience before answering a detailed question. It shows nothing to the user.`;
 
 export function buildInstructions(now: Date = new Date()): string {

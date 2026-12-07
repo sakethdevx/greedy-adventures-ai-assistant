@@ -2,7 +2,7 @@ import "server-only";
 import { tool, type InferUITools, type UIMessage } from "ai";
 import { z } from "zod";
 import { site } from "@/lib/data";
-import type { ShowPackagesOutput } from "@/lib/card-types";
+import type { MediaItem, ShowMediaOutput, ShowPackagesOutput } from "@/lib/card-types";
 import { allPackages, packageCardData } from "./card-data";
 
 /**
@@ -107,8 +107,49 @@ export const showPackages = tool({
   }),
 });
 
+export const showMedia = tool({
+  description:
+    "Show photos and videos of ONE experience in the chat. Use when the user asks to see photos, videos, footage or what a jump looks like.",
+  inputSchema: z.object({
+    experienceSlug: z.enum(EXPERIENCE_SLUGS).describe("Experience slug from the data"),
+    kind: z.enum(["photos", "videos", "both"]).default("both"),
+    limit: z.number().int().min(1).max(6).default(4),
+  }),
+  execute: async ({ experienceSlug, kind, limit }): Promise<ShowMediaOutput> => {
+    const e = site.experiences.find((x) => x.slug === experienceSlug);
+    if (!e) return { status: "none", experienceTitle: experienceSlug };
+
+    // Only URLs that exist in the dataset can be shown: gallery plus highlight media, no duplicates.
+    const seen = new Set<string>();
+    const all: MediaItem[] = [...e.gallery, ...e.highlights.map((h) => h.media)].filter((m) => {
+      if (seen.has(m.url)) return false;
+      seen.add(m.url);
+      return true;
+    });
+    const wanted = all.filter(
+      (m) => kind === "both" || (kind === "photos" ? m.type === "image" : m.type === "video"),
+    );
+    if (wanted.length === 0) return { status: "none", experienceTitle: e.title };
+
+    return {
+      status: "ok",
+      experienceTitle: e.title,
+      sourceUrl: e.source,
+      items: wanted.slice(0, limit),
+    };
+  },
+  toModelOutput: ({ output }) => ({
+    type: "text",
+    value:
+      output.status === "ok"
+        ? `Shown to the user: ${output.items.filter((m) => m.type === "image").length} photos and ${output.items.filter((m) => m.type === "video").length} videos of ${output.experienceTitle}.`
+        : `The data has no ${output.experienceTitle} media of that kind. Say so plainly and offer a call back.`,
+  }),
+});
+
 export const tools = {
   showPackages,
+  showMedia,
   getPackageDetails,
 };
 
