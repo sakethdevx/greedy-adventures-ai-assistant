@@ -8,7 +8,8 @@ Authoritative zod schema lives in `src/lib/types.ts` (written in the `feat(data)
     "site": "https://greedyadventures.com",
     "scrapedAt": "ISO-8601",
     "scraper": "scripts/scrape.ts",
-    "schemaVersion": 1
+    "schemaVersion": 1,
+    "mediaCheck": { "checkedAt": "ISO-8601", "total": 144, "ok": 144, "failed": [] }
   },
   "brand": {
     "logoUrl": "https://v2studio.greedyadventures.com/brand/greedy-adventures.png",
@@ -30,7 +31,7 @@ Authoritative zod schema lives in `src/lib/types.ts` (written in the `feat(data)
     "title": "Sea View Tandem Skydive – Pattaya",
     "destinationSlug": "pattaya",
     "category": "tandem",                   // "tandem" | "course"
-    "operator": "Dropzone Thailand",        // null when unpublished
+    "operator": "Dropzone Thailand",        // only where the page <title> is "... | Operator"; otherwise null
     "durationText": "4-5 hours",
     "difficulty": "Easy",                   // null when unpublished
     "altitudeFt": 13000,                    // null when unpublished
@@ -65,11 +66,14 @@ Authoritative zod schema lives in `src/lib/types.ts` (written in the `feat(data)
               "caption": "Thumbs up at the door, then a minute of freefall.",
               "videoUrl": "https://greedyadventures.com/media/reels/thailand_tandem.mp4",
               "posterUrl": "https://greedyadventures.com/media/reels/thailand_tandem.jpg" }],
-  "posts": [{ "slug": "what-is-aff-course", "title": "...", "coverUrl": "...", "coverAlt": "...",
+  "posts": [{ "slug": "what-is-aff-course", "title": "...", "excerpt": "...", "tag": "Solo Skydiving",
+              "publishedAt": "2025-12-17", "readMinutes": 8, "coverUrl": "...", "coverAlt": "...",
               "url": "https://greedyadventures.com/blog/what-is-aff-course" }],
   "whyCards": [{ "title": "Vetted dropzones", "subtitle": "Licensed. Rated. Checked.", "tone": "sky" }],
+  "homepage": { "featuredPostSlugs": ["skydiving-in-dubai-palm-dropzone", "..."] },   // the 3 stories on the real homepage, in order
   "policies": {
-    "terms": { "source": "...", "updated": "November 2026", "sections": [{ "heading": "...", "body": "..." }] },
+    "terms": { "source": "...", "updated": "November 2026", "tandemMaxKg": 100, "tandemMinAge": 18,
+               "sections": [{ "heading": "...", "body": "..." }] },
     "cancellations": { "source": "...", "updated": "November 2026", "sections": [] },
     "payment": "Nothing is charged on this website ... usually to the Operator directly on the day.",
     "contact": { "phone": null, "email": null, "channels": ["Request a call back form", "WhatsApp confirmation after booking"] }
@@ -81,5 +85,6 @@ Authoritative zod schema lives in `src/lib/types.ts` (written in the `feat(data)
 
 Rules
 - `null` plus `status: "unstated"` for anything the site does not publish. Never guess.
-- `priceText` is verbatim; `priceAmount` + `currency` are parsed from it. They must agree.
+- Coming-soon destinations (Indonesia, Russia) have `status: "coming_soon"`, null tile spec text and no experiences. The real tile has an empty spec list; the label is drawn by CSS.
+- `priceText` is verbatim (the site puts a non-breaking space between currency and amount; we store a normal space and the UI uses `white-space: nowrap`); `priceAmount` + `currency` are parsed from it. They must agree.
 - Every URL in this file is a grounding allowlist entry: `check:brand` and `design-auditor` treat these as the only valid absolute URLs besides the four allowed hosts.

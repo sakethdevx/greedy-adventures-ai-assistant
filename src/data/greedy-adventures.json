@@ -1,0 +1,2034 @@
+{
+  "meta": {
+    "site": "https://greedyadventures.com",
+    "scrapedAt": "2026-12-07T07:40:38.266Z",
+    "scraper": "scripts/scrape.ts",
+    "schemaVersion": 1,
+    "mediaCheck": {
+      "checkedAt": "2026-12-07T07:40:38.263Z",
+      "total": 144,
+      "ok": 144,
+      "failed": []
+    }
+  },
+  "brand": {
+    "logoUrl": "https://v2studio.greedyadventures.com/brand/greedy-adventures.png",
+    "heroImageUrl": "https://images.unsplash.com/photo-1659901992446-832c80b26354?auto=format&fit=crop&w=2800&q=80",
+    "heroImageAlt": "A camera flyer and a tandem pair in freefall high above the horizon",
+    "finaleImageUrl": "https://images.unsplash.com/photo-1659221876406-31a3746f41b9?auto=format&fit=crop&w=2400&q=80"
+  },
+  "destinations": [
+    {
+      "slug": "pattaya",
+      "name": "Pattaya",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "status": "live",
+      "tagline": "Beaches, islands and open sky on the Gulf of Thailand",
+      "tileImageUrl": "https://images.unsplash.com/photo-1644902617098-45abe72a7445",
+      "tileImageAlt": "The carved wooden Sanctuary of Truth temple in Pattaya",
+      "tileAltitudeText": "13,000 ft",
+      "tileFromPriceText": "฿9,500",
+      "source": "https://greedyadventures.com/destinations/pattaya"
+    },
+    {
+      "slug": "nepal",
+      "name": "Nepal",
+      "country": "Nepal",
+      "countryCode": "NP",
+      "status": "live",
+      "tagline": "The Himalaya, wild rivers and the world's highest trails",
+      "tileImageUrl": "https://images.unsplash.com/photo-1582466520428-6241f6cae6a9",
+      "tileImageAlt": "The snow-capped Machapuchare peak above Pokhara, Nepal",
+      "tileAltitudeText": "10,000 ft",
+      "tileFromPriceText": "US$400",
+      "source": "https://greedyadventures.com/destinations/nepal"
+    },
+    {
+      "slug": "mount-abu",
+      "name": "Mount Abu",
+      "country": "India",
+      "countryCode": "IN",
+      "status": "live",
+      "tagline": "Granite cliffs, forest trails and cool air above the desert",
+      "tileImageUrl": "https://images.unsplash.com/photo-1630825828191-6f14ad0b84b8",
+      "tileImageAlt": "Nakki Lake and the hills of Mount Abu",
+      "tileAltitudeText": "10,000 ft",
+      "tileFromPriceText": "₹29,999",
+      "source": "https://greedyadventures.com/destinations/mount-abu"
+    },
+    {
+      "slug": "dubai",
+      "name": "Dubai",
+      "country": "United Arab Emirates",
+      "countryCode": "AE",
+      "status": "live",
+      "tagline": "Desert dunes, warm sea and a skyline like nowhere else",
+      "tileImageUrl": "https://images.unsplash.com/photo-1640968272493-8bc83db2cf41",
+      "tileImageAlt": "A tandem skydiver in freefall above Palm Jumeirah, Dubai",
+      "tileAltitudeText": "13,000 ft",
+      "tileFromPriceText": "AED 2,199",
+      "source": "https://greedyadventures.com/destinations/dubai"
+    },
+    {
+      "slug": "indonesia",
+      "name": "Indonesia",
+      "country": "Indonesia",
+      "countryCode": "ID",
+      "status": "coming_soon",
+      "tagline": "Volcanoes, coral reefs and more than 17,000 islands",
+      "tileImageUrl": "https://images.unsplash.com/photo-1537996194471-e657df975ab4",
+      "tileImageAlt": "A multi-tiered Balinese temple reflected in a calm lake in Bali, Indonesia",
+      "tileAltitudeText": null,
+      "tileFromPriceText": null,
+      "source": "https://greedyadventures.com/destinations/indonesia"
+    },
+    {
+      "slug": "russia",
+      "name": "Russia",
+      "country": "Russia",
+      "countryCode": "RU",
+      "status": "coming_soon",
+      "tagline": "Frozen lakes, volcanoes and the northern lights",
+      "tileImageUrl": "https://images.unsplash.com/photo-1520106212299-d99c443e4568",
+      "tileImageAlt": "Saint Basil’s Cathedral in Moscow, Russia, lit up against the night sky",
+      "tileAltitudeText": null,
+      "tileFromPriceText": null,
+      "source": "https://greedyadventures.com/destinations/russia"
+    }
+  ],
+  "experiences": [
+    {
+      "slug": "palm-tandem-skydive-dubai",
+      "title": "Palm Tandem Skydive",
+      "destinationSlug": "dubai",
+      "category": "tandem",
+      "operator": null,
+      "durationText": "4 hours",
+      "difficulty": null,
+      "altitudeFt": null,
+      "freefallSecondsApprox": null,
+      "facts": [
+        "Palm Dropzone, Dubai",
+        "Photos and edited video",
+        "4 hours"
+      ],
+      "summary": "See Palm Jumeirah from freefall on a tandem skydive with an instructor. The Photos & Video package brings together the jump, photographs and an edited film of the experience.",
+      "description": "See Palm Jumeirah from freefall on a tandem skydive with an instructor. The Photos & Video package brings together the jump, photographs and an edited film of the experience.",
+      "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/c3792264-83ad-49ca-9124-ff64156dbbc6",
+      "gallery": [
+        {
+          "type": "video",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/df80daee-c5a9-4173-999a-26a1e28832a9",
+          "alt": "Tandem skydive over Palm Jumeirah: exit, freefall, canopy and landing by the Marina skyline"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/e8dfba98-b41c-405f-a927-df21f9c87407",
+          "alt": "A tandem pair in freefall directly above Palm Jumeirah"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/84f2c3d6-fd6c-460e-947f-1bf75cfcefe0",
+          "alt": "Skydivers with smoke trails above the Dubai Marina towers"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/c76be4a3-953c-42e6-88a2-0f56b6e5fe8f",
+          "alt": "Palm Jumeirah seen past the plane's wing"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/adddaa88-86f3-4d9f-b010-f937b87748bf",
+          "alt": "Palm Tandem Skydive, photo 4"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/caebe39b-cb8b-4d0a-ab02-d8f9fd57e5c8",
+          "alt": "Palm Tandem Skydive, photo 5"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/557bd7e5-2bb7-400a-a83a-937472e071f1",
+          "alt": "Palm Tandem Skydive, photo 6"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/16deaa05-0704-4eb5-a7da-5de92c83fb46",
+          "alt": "Palm Tandem Skydive, photo 7"
+        }
+      ],
+      "highlights": [
+        {
+          "caption": "The Palm shrinks below you",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/39a5d0c7-2585-49cb-8162-839c2ce467b3",
+            "alt": "Palm Jumeirah seen past the plane's wing on the climb"
+          }
+        },
+        {
+          "caption": "One step, then nothing",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/af024180-73a9-498e-a7cd-faf81aea700e",
+            "alt": "A tandem pair leaving the jump plane"
+          }
+        },
+        {
+          "caption": "The rush of freefall",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/cbfb70d3-d431-4dd9-aa3d-712103e8e5c3",
+            "alt": "A tandem pair in freefall with the camera flyer alongside, high above the coast"
+          }
+        },
+        {
+          "caption": "Arms wide over the Palm",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/fc63981a-7d3c-406a-8b84-75667b6ac387",
+            "alt": "A tandem pair waving in freefall with Palm Jumeirah below"
+          }
+        },
+        {
+          "caption": "Floating down to the skyline",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/4faeba80-d668-4d05-a5e4-2748451411f0",
+            "alt": "A tandem parachute coming in to land with the Marina towers behind"
+          }
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Gear up",
+          "body": "Store phones and cameras in the lockers, then get fitted with a harness and checked by your instructor.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/1d03dbdc-194d-4fe2-837f-fccfa2b1a997"
+        },
+        {
+          "title": "Fly up",
+          "body": "Board with your instructor, fasten your belt and sit beside them as the plane climbs over the Palm.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/fb2beb9e-5d8f-4c64-a568-473c66ebe493"
+        },
+        {
+          "title": "Jump",
+          "body": "In the door, hold your harness and keep your head back. On \"ready, set, go\" you leave the plane together.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/3c76a2c9-9c21-41cd-ad5a-1cc85a1cabab"
+        },
+        {
+          "title": "Freefall",
+          "body": "Arch with hips forward and head up, then arms out after the tap on the shoulder. Smile for the camera flyer.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/342508d9-1e37-4d99-98ea-9723a414ba5d"
+        },
+        {
+          "title": "Land",
+          "body": "The parachute opens at about 5,500 ft. Lift your legs for landing and keep them up until you stop.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/4bb1175a-c3c5-4cd8-8aad-8e44335f09da"
+        }
+      ],
+      "included": [
+        "Tandem instructor and equipment",
+        "Skydive photographs",
+        "3-minute edited video",
+        "Insurance"
+      ],
+      "notIncluded": [],
+      "faqs": [
+        {
+          "question": "Is tandem suitable for beginners?",
+          "answer": "Yes. You jump attached to an instructor who manages deployment and landing."
+        },
+        {
+          "question": "How long does the experience take?",
+          "answer": "The experience takes 4 hours. Your reservation time is check-in time; weather can extend the visit."
+        },
+        {
+          "question": "What weight and BMI limits apply?",
+          "answer": "Women: up to 90 kg and BMI 27.5. Men: up to 100 kg and BMI 30. Measurements include clothing and shoes."
+        },
+        {
+          "question": "What documents should I bring?",
+          "answer": "Bring government photo identification. The operator also requires medical clearance in specified circumstances; review its requirements before booking."
+        },
+        {
+          "question": "What should I wear?",
+          "answer": "Choose athletic clothing and lace-up sports shoes. Check the operator’s clothing restrictions before travelling."
+        },
+        {
+          "question": "Can I wear prescription eyewear?",
+          "answer": "Yes. Protective goggles accommodate glasses or contact lenses."
+        },
+        {
+          "question": "When will photos and video arrive?",
+          "answer": "The operator normally emails standard photos and video within 48 hours."
+        },
+        {
+          "question": "Can weather affect my jump?",
+          "answer": "Yes. Visibility, rain or wind can delay or stop operations; keep your itinerary flexible."
+        }
+      ],
+      "policy": {
+        "weight": {
+          "status": "stated",
+          "maxKg": null,
+          "womenMaxKg": 90,
+          "menMaxKg": 100,
+          "maxBmi": null,
+          "womenMaxBmi": 27.5,
+          "menMaxBmi": 30,
+          "includesClothing": true,
+          "surchargeBands": [],
+          "text": "Women: up to 90 kg and BMI 27.5. Men: up to 100 kg and BMI 30. Measurements include clothing and shoes."
+        },
+        "age": {
+          "status": "unstated",
+          "minAge": null,
+          "guardianConsentBelow": null,
+          "text": null
+        },
+        "medical": {
+          "status": "stated",
+          "text": "Bring government photo identification. The operator also requires medical clearance in specified circumstances; review its requirements before booking."
+        },
+        "insurance": {
+          "status": "included",
+          "text": "Insurance"
+        }
+      },
+      "packages": [
+        {
+          "id": "palm-dubai--photos-video",
+          "name": "Photos & Video",
+          "summary": "Tandem jump over the Palm with photos and video.",
+          "priceAmount": 2749,
+          "currency": "AED",
+          "priceUnit": "per person",
+          "priceText": "AED 2,749",
+          "includes": [
+            "Tandem instructor and equipment",
+            "Skydive photographs",
+            "3-minute edited video",
+            "Insurance"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/c3792264-83ad-49ca-9124-ff64156dbbc6"
+        }
+      ],
+      "source": "https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai"
+    },
+    {
+      "slug": "sea-view-tandem-skydive-pattaya",
+      "title": "Sea View Tandem Skydive – Pattaya",
+      "destinationSlug": "pattaya",
+      "category": "tandem",
+      "operator": "Dropzone Thailand",
+      "durationText": "4-5 hours",
+      "difficulty": "Easy",
+      "altitudeFt": 13000,
+      "freefallSecondsApprox": 60,
+      "facts": [
+        "13,000 ft",
+        "60s freefall",
+        "No prior experience"
+      ],
+      "summary": "Experience a tandem skydive over the Gulf of Thailand in Pattaya / Rayong. Explore the itinerary and choose ECO, Deluxe or VIP media coverage.",
+      "description": "Turn your day in Pattaya into an adventure you'll be talking about long after you land. Feel the anticipation as you climb above the coast, then take the leap with your tandem instructor. From approximately 13,000 ft, experience around 60 seconds of exhilarating freefall with sweeping views of the coastline and the Gulf of Thailand.As the parachute opens, the rush gives way to a different kind of wonder. Catch your breath, take in the sea views and enjoy the descent back towards the ground. No previous skydiving experience is needed—just get ready to see Pattaya from an entirely new perspective.",
+      "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c",
+      "gallery": [
+        {
+          "type": "video",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/bc2d1004-2e30-4ce5-9d79-617c5c7a876d",
+          "alt": "Sea View Tandem Skydive – Pattaya — hero video"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+          "alt": "Sea View Tandem Skydive – Pattaya, photo 1"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/59f566c2-41a5-4a4d-83d7-a762b432d803",
+          "alt": "Sea View Tandem Skydive – Pattaya, photo 2"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/28e0ebaa-f816-4ee7-90bf-96f3498dd94e",
+          "alt": "Sea View Tandem Skydive – Pattaya, photo 3"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/0142c002-5eea-41f5-99fd-ff76baced49f",
+          "alt": "Sea View Tandem Skydive – Pattaya, photo 4"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/206cf36c-d200-436b-ada5-09900b0845a0",
+          "alt": "Sea View Tandem Skydive – Pattaya, photo 5"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/37312604-98ee-4a3b-af5b-50c35c44c995",
+          "alt": "Sea View Tandem Skydive – Pattaya, photo 6"
+        }
+      ],
+      "highlights": [
+        {
+          "caption": "Watch the Gulf of Thailand turn turquoise beneath you",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/8bede844-b2f3-476b-8512-2c3729d93998",
+            "alt": "The turquoise Gulf of Thailand and a long beach seen past the plane's wing on the climb"
+          }
+        },
+        {
+          "caption": "That first step out into open sky",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/2ae1c277-39c4-4385-9100-833aaba5e634",
+            "alt": "A tandem pair leaving the plane, seen from outside against the sun"
+          }
+        },
+        {
+          "caption": "Sixty seconds of pure, grinning freedom",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/f69763b6-aa75-43cc-9c02-4468d8725339",
+            "alt": "A smiling tandem passenger in freefall, arms out, with white clouds behind"
+          }
+        },
+        {
+          "caption": "Feet on the grass, heart still up there",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/95878312-2ca1-4dca-8b31-7bdddd5b00f6",
+            "alt": "A tandem pair under a yellow canopy swooping in low over the grass and sliding in to land"
+          }
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival and check-in",
+          "body": "Arrive at the dropzone, meet the team and complete check-in. Bring your photo ID for registration.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8"
+        },
+        {
+          "title": "Safety briefing and gear fitting",
+          "body": "Meet your tandem instructor for the safety briefing and harness fitting before boarding.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/9e168117-ee4c-493d-96fc-375f0fdf98be"
+        },
+        {
+          "title": "Pre-jump interview",
+          "body": "Capture the excitement before your jump with a short on-camera interview at the dropzone.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/35fd3568-a56d-4cea-a360-3c90f1643051"
+        },
+        {
+          "title": "Boarding and the climb",
+          "body": "Board the aircraft with your instructor and climb to jump altitude above the Pattaya / Rayong coastline.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/58bfc193-f83d-4a3c-92de-2982f30fa593"
+        },
+        {
+          "title": "Exit and freefall",
+          "body": "Exit the aircraft attached to your tandem instructor and experience freefall with views over the Gulf of Thailand.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c"
+        },
+        {
+          "title": "Canopy flight and landing",
+          "body": "After the parachute opens, enjoy the canopy flight with your instructor and return to the dropzone for landing.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/59f566c2-41a5-4a4d-83d7-a762b432d803"
+        }
+      ],
+      "included": [
+        "Tandem jump and instructor support",
+        "Safety briefing and aircraft ascent",
+        "Certificate"
+      ],
+      "notIncluded": [
+        "Media coverage outside your selected package",
+        "Optional Bangkok pickup"
+      ],
+      "faqs": [
+        {
+          "question": "Where does the activity take place?",
+          "answer": "The experience takes place with Dropzone Thailand in the Pattaya / Rayong area of Thailand."
+        },
+        {
+          "question": "Which package should I choose?",
+          "answer": "Choose ECO for the tandem jump and certificate, Deluxe to add handycam video, or VIP for handycam and personal-cameraman video, photos and an edited video."
+        },
+        {
+          "question": "Is Bangkok pickup available?",
+          "answer": "Bangkok pickup can be requested. Dropzone Thailand will contact you to confirm the transfer arrangements and quote the additional cost."
+        }
+      ],
+      "policy": {
+        "weight": {
+          "status": "unstated",
+          "maxKg": null,
+          "womenMaxKg": null,
+          "menMaxKg": null,
+          "maxBmi": null,
+          "womenMaxBmi": null,
+          "menMaxBmi": null,
+          "includesClothing": null,
+          "surchargeBands": [],
+          "text": null
+        },
+        "age": {
+          "status": "unstated",
+          "minAge": null,
+          "guardianConsentBelow": null,
+          "text": null
+        },
+        "medical": {
+          "status": "unstated",
+          "text": null
+        },
+        "insurance": {
+          "status": "included",
+          "text": "Insurance"
+        }
+      },
+      "packages": [
+        {
+          "id": "sea-view-pattaya--eco",
+          "name": "ECO",
+          "summary": "The standard tandem skydive with an instructor over the Gulf of Thailand. No video.",
+          "priceAmount": 9500,
+          "currency": "THB",
+          "priceUnit": "per person",
+          "priceText": "฿9,500",
+          "includes": [
+            "Tandem jump from 13,000 feet",
+            "Certificate",
+            "Insurance"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/cab33f6e-b8d9-47d1-ab6e-1d90def38a76"
+        },
+        {
+          "id": "sea-view-pattaya--deluxe",
+          "name": "Deluxe",
+          "summary": "The tandem skydive experience with handycam video coverage.",
+          "priceAmount": 12500,
+          "currency": "THB",
+          "priceUnit": "per person",
+          "priceText": "฿12,500",
+          "includes": [
+            "Tandem jump from 13,000 feet",
+            "Handycam video",
+            "Certificate",
+            "Insurance"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/e34a6429-8a73-49f6-8aac-ff7401831c6b"
+        },
+        {
+          "id": "sea-view-pattaya--vip",
+          "name": "VIP",
+          "summary": "Tandem skydive from 13,000 ft with handycam and personal-cameraman coverage, photos and an edited video.",
+          "priceAmount": 14000,
+          "currency": "THB",
+          "priceUnit": "per person",
+          "priceText": "฿14,000",
+          "includes": [
+            "Tandem jump from 13,000 feet",
+            "Handycam video",
+            "Video from the cameraman",
+            "Photos and Edited Video",
+            "Personal cameraman",
+            "Certificate",
+            "Insurance"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/28e0ebaa-f816-4ee7-90bf-96f3498dd94e"
+        },
+        {
+          "id": "sea-view-pattaya--double-cameraman",
+          "name": "Double Cameraman",
+          "summary": "Tandem skydive from 13,000 ft with two personal cameramen filming you from different angles, plus handycam video, photos and an edited video.",
+          "priceAmount": 20000,
+          "currency": "THB",
+          "priceUnit": "per person",
+          "priceText": "฿20,000",
+          "includes": [
+            "Tandem jump from 13,000 feet",
+            "Handycam video",
+            "Two personal cameramen",
+            "Video from both cameramen",
+            "Photos and Edited Video",
+            "Certificate",
+            "Insurance"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/f13db03d-ec31-4572-8d45-ad50803066ba"
+        }
+      ],
+      "source": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+    },
+    {
+      "slug": "mount-abu-tandem-skydiving",
+      "title": "Tandem Skydive — Mount Abu, Rajasthan",
+      "destinationSlug": "mount-abu",
+      "category": "tandem",
+      "operator": null,
+      "durationText": "3–4 hours",
+      "difficulty": null,
+      "altitudeFt": 10000,
+      "freefallSecondsApprox": null,
+      "facts": [
+        "Mount Abu / Abu Road",
+        "About 10,000 ft",
+        "Two filming options",
+        "3–4 hours"
+      ],
+      "summary": "Experience a tandem skydive above the Aravalli landscape at Abu Road, near Mount Abu. Choose instructor handcam video or a separate outside cameraman, with the briefing, equipment and tandem jump included.",
+      "description": "Experience a tandem skydive above the Aravalli landscape at Abu Road, near Mount Abu. Choose instructor handcam video or a separate outside cameraman, with the briefing, equipment and tandem jump included.",
+      "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f6240ed8-204e-4df2-989d-34694b2378e6",
+      "gallery": [
+        {
+          "type": "video",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/8063b369-fa80-4da0-9544-f21646e21139",
+          "alt": "Golden-hour take-off, freefall above the clouds and canopy flight over the Udaipur valley"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/a5a2973f-250e-436b-b902-6210f75ea653",
+          "alt": "Tandem skydiver and instructor exiting an aircraft above Mount Abu"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/236c862a-d606-42b4-b39e-dbd876292eb0",
+          "alt": "Tandem passenger and instructor centered in freefall above Mount Abu"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/93e395fb-3bf2-4dab-b071-1f8ff2fb562d",
+          "alt": "Close view of a tandem passenger smiling during freefall"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/07221341-2d40-4dee-a829-97a3dd4f242e",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 4"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/6a8fb4bc-84cf-4513-8b1d-a4e573977897",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 5"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/f13b0b2c-e323-4a18-9e59-4d902293a9fb",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 6"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/f0bb4085-ecca-4277-b2c5-4a8e6495d1f9",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 7"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/f148aed3-279d-445f-b507-eb5e433a6189",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 8"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/15a4a810-7c34-4f39-a81a-1b005325256c",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 9"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/940cb502-dc7c-4745-8a19-19e92adb799e",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 10"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/55e60323-ed04-41b4-95f3-67e8d5192d81",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 11"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/efba389e-eb91-4cee-a8bc-7c1147b325a0",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 12"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/71143770-d35a-4e61-a57d-30b4716a33ec",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 13"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/8e49c885-a333-40d2-bc27-a2c301c78507",
+          "alt": "Tandem Skydive — Mount Abu, Rajasthan, photo 14"
+        }
+      ],
+      "highlights": [
+        {
+          "caption": "And just like that, you're airborne",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/60d038b3-b493-4bc5-9d19-ce84af92f606",
+            "alt": "The jump plane taking off into the evening sky"
+          }
+        },
+        {
+          "caption": "Falling above the clouds",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/3f363e9f-d09a-42f3-8ef8-b7bf80ff4bd9",
+            "alt": "Skydivers in freefall high above a layer of cloud"
+          }
+        },
+        {
+          "caption": "Chasing the sunset",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/b6d332a5-d6ef-417e-a8d5-a244bd1d7d6f",
+            "alt": "A tandem pair in freefall at sunset"
+          }
+        },
+        {
+          "caption": "Pure, wide-open freedom",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/1e92730f-30c2-4fb3-a044-2c7464573fb2",
+            "alt": "A tandem pair in freefall, arms out above the valley"
+          }
+        },
+        {
+          "caption": "The valley beneath your feet",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/9161b886-c32a-4a37-b53a-de4208757d29",
+            "alt": "The Udaipur valley seen from under the canopy"
+          }
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Arrival and check-in",
+          "body": "Check in at the dropzone with your government ID or passport, booking confirmation and completed waivers.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/f0bb4085-ecca-4277-b2c5-4a8e6495d1f9"
+        },
+        {
+          "title": "Safety briefing and equipment",
+          "body": "Meet your tandem instructor for the safety briefing, then have your harness and equipment fitted and checked.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/f148aed3-279d-445f-b507-eb5e433a6189"
+        },
+        {
+          "title": "Flight to altitude",
+          "body": "Board the GippsAero GA8 Airvan with your instructor for the climb to jump altitude.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/940cb502-dc7c-4745-8a19-19e92adb799e"
+        },
+        {
+          "title": "Freefall and parachute descent",
+          "body": "Exit attached to your tandem instructor, experience the freefall, then descend under the parachute.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/71143770-d35a-4e61-a57d-30b4716a33ec"
+        },
+        {
+          "title": "Canopy flight and landing",
+          "body": "Fly under the parachute with your instructor and land back at the Mount Abu dropzone.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/8e49c885-a333-40d2-bc27-a2c301c78507"
+        }
+      ],
+      "included": [
+        "Safety briefing and equipment",
+        "Tandem instructor",
+        "Freefall, parachute descent and landing",
+        "First-jump certificate"
+      ],
+      "notIncluded": [
+        "Participant insurance"
+      ],
+      "faqs": [
+        {
+          "question": "Do beginners need experience or training?",
+          "answer": "No experience is needed. An instructor guides the tandem jump after a briefing."
+        },
+        {
+          "question": "How high is the jump?",
+          "answer": "The advertised altitude is approximately 10,000 feet above ground."
+        },
+        {
+          "question": "How long does freefall last?",
+          "answer": "Expect roughly 30 seconds before the parachute descent."
+        },
+        {
+          "question": "How long does the experience take?",
+          "answer": "The experience takes 3–4 hours for briefing, the flight, jump and post-jump activities."
+        },
+        {
+          "question": "What weight limits and surcharges apply?",
+          "answer": "Maximum weight is 113 kg. Weight surcharges apply to participants in the 95–104 kg and 105–113 kg bands."
+        },
+        {
+          "question": "May I take a phone or camera?",
+          "answer": "Personal recording devices cannot accompany you on the jump; choose the package filming option."
+        },
+        {
+          "question": "Can family watch?",
+          "answer": "Yes. Accompanying guests can watch from the viewing area."
+        },
+        {
+          "question": "What is the minimum age?",
+          "answer": "The tandem page states 12+, with parental or guardian consent for ages 12–17."
+        },
+        {
+          "question": "What should I bring?",
+          "answer": "Bring government ID or a passport, booking confirmation and required waivers."
+        },
+        {
+          "question": "What should I wear?",
+          "answer": "Wear sports clothing and closed shoes; avoid loose accessories."
+        },
+        {
+          "question": "Is insurance supplied?",
+          "answer": "The operator does not provide skydiving insurance; check suitable cover independently."
+        },
+        {
+          "question": "What happens during bad weather?",
+          "answer": "The tandem page offers weather rescheduling without an additional jump charge."
+        }
+      ],
+      "policy": {
+        "weight": {
+          "status": "stated",
+          "maxKg": 113,
+          "womenMaxKg": null,
+          "menMaxKg": null,
+          "maxBmi": null,
+          "womenMaxBmi": null,
+          "menMaxBmi": null,
+          "includesClothing": null,
+          "surchargeBands": [
+            {
+              "fromKg": 95,
+              "toKg": 104,
+              "amountText": null
+            },
+            {
+              "fromKg": 105,
+              "toKg": 113,
+              "amountText": null
+            }
+          ],
+          "text": "Maximum weight is 113 kg. Weight surcharges apply to participants in the 95–104 kg and 105–113 kg bands."
+        },
+        "age": {
+          "status": "stated",
+          "minAge": 12,
+          "guardianConsentBelow": 18,
+          "text": "The tandem page states 12+, with parental or guardian consent for ages 12–17."
+        },
+        "medical": {
+          "status": "unstated",
+          "text": null
+        },
+        "insurance": {
+          "status": "not_provided",
+          "text": "The operator does not provide skydiving insurance; check suitable cover independently."
+        }
+      },
+      "packages": [
+        {
+          "id": "mount-abu--handycam-video",
+          "name": "Handycam Video",
+          "summary": "Tandem jump with instructor-recorded video.",
+          "priceAmount": 35400,
+          "currency": "INR",
+          "priceUnit": "per person",
+          "priceText": "₹35,400",
+          "includes": [
+            "Safety briefing and equipment",
+            "Tandem instructor",
+            "Freefall, parachute descent and landing",
+            "First-jump certificate",
+            "Handcam video recording"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/66363f87-afca-445c-8238-dd224c54743b"
+        },
+        {
+          "id": "mount-abu--outside-cameraman",
+          "name": "Outside Cameraman",
+          "summary": "Tandem jump filmed by a separate cameraman.",
+          "priceAmount": 47200,
+          "currency": "INR",
+          "priceUnit": "per person",
+          "priceText": "₹47,200",
+          "includes": [
+            "Safety briefing and equipment",
+            "Tandem instructor",
+            "Freefall, parachute descent and landing",
+            "First-jump certificate",
+            "Outside cameraman coverage"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/ee64aebc-b9bf-4a40-9c2d-3842adfc2494"
+        }
+      ],
+      "source": "https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving"
+    },
+    {
+      "slug": "tandem-skydive-pokhara-nepal",
+      "title": "Tandem Skydive — Pokhara, Nepal",
+      "destinationSlug": "nepal",
+      "category": "tandem",
+      "operator": null,
+      "durationText": "3 hours",
+      "difficulty": null,
+      "altitudeFt": 13000,
+      "freefallSecondsApprox": null,
+      "facts": [
+        "Annapurna and Phewa Lake",
+        "13,000 ft, as advertised",
+        "Three filming packages",
+        "3 hours"
+      ],
+      "summary": "Skydive above Pokhara with views of Phewa Lake and the Annapurna range. Choose a tandem filming package, with an instructor, equipment and return transfers within Pokhara included in the published vendor offer.",
+      "description": "Skydive above Pokhara with views of Phewa Lake and the Annapurna range. Choose a tandem filming package, with an instructor, equipment and return transfers within Pokhara included in the published vendor offer.",
+      "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7",
+      "gallery": [
+        {
+          "type": "video",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/ec03d4d9-6cd6-4ec1-adc2-87986082d1f8",
+          "alt": "Helicopter exit and tandem freefall above the Pokhara hills with the Annapurna range behind"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/fec9ac73-c2c9-4398-8e84-27d998df4e1c",
+          "alt": "Tandem pair exiting a red helicopter above the Pokhara valley"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/95f13212-71dc-42f0-be40-45578a518e20",
+          "alt": "Tandem instructor and jumper in freefall above mountain ridges"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/257b23c8-7fe9-479c-aa1c-d5d9abdf8c8b",
+          "alt": "Tandem pair leaving the helicopter above the lake and valley"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/3d342faa-0629-4150-8baa-f53e8c2da4bd",
+          "alt": "Tandem Skydive — Pokhara, Nepal, photo 4"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/81f3d281-ceaf-43f8-8655-aef992fae06f",
+          "alt": "Tandem Skydive — Pokhara, Nepal, photo 5"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/e6fc3069-40c4-481a-807a-fa19c8d342a1",
+          "alt": "Tandem Skydive — Pokhara, Nepal, photo 6"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/d7344a56-10f1-4aeb-90d3-d06e7264294a",
+          "alt": "Tandem Skydive — Pokhara, Nepal, photo 7"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/36e4c3b6-2540-4012-ab7f-b0602a4f3dd2",
+          "alt": "Tandem Skydive — Pokhara, Nepal, photo 8"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/f4d170ba-0d3c-496b-9bdb-35f46f0a38e8",
+          "alt": "Tandem Skydive — Pokhara, Nepal, photo 9"
+        }
+      ],
+      "highlights": [
+        {
+          "caption": "The world drops away",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/a823e837-af58-4580-baac-6a8b6e018ea8",
+            "alt": "A tandem pair leaving the helicopter"
+          }
+        },
+        {
+          "caption": "Fifty seconds of pure rush",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/1ebab7a3-ee92-4ec9-a5ed-7e135bf18b94",
+            "alt": "A tandem pair in freefall high above the hills"
+          }
+        },
+        {
+          "caption": "Eye to eye with the Himalayas",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/64c9b662-f785-4ecf-a718-e4a39b25dc2c",
+            "alt": "A tandem pair with arms out and the snow peaks behind"
+          }
+        },
+        {
+          "caption": "A grin you can't wipe off",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/fb08b0ca-d1a3-4edc-943d-95bc810c6111",
+            "alt": "A tandem pair waving to the camera in freefall"
+          }
+        },
+        {
+          "caption": "Then, sudden silence",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/7a57bc19-87ce-47c2-9402-21d8962290bb",
+            "alt": "The parachute opening above the valley"
+          }
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Pickup and check in",
+          "body": "A van collects you from your Pokhara hotel and drives you to the Pame dropzone. Paperwork, the waiver and a weigh-in, then meet your instructors.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/ecdca132-65b9-4f6d-9058-2a79f6151652"
+        },
+        {
+          "title": "Briefing and harness",
+          "body": "About twenty minutes on body position, the exit and the landing. Your instructor then fits your harness.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/5d0d2278-f7f9-43ac-95e5-9f5563465f69"
+        },
+        {
+          "title": "Board and climb",
+          "body": "Board with your instructor and climb over Phewa Lake, with the Annapurna range filling the window.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/36e4c3b6-2540-4012-ab7f-b0602a4f3dd2"
+        },
+        {
+          "title": "Exit and freefall",
+          "body": "The door opens at 13,000 ft. About fifty seconds of freefall, with the Himalayas in front of you.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/8fce3d16-9f80-4f2a-ba3d-fb6f066c6505"
+        },
+        {
+          "title": "Canopy and landing",
+          "body": "About six minutes under the parachute, then a landing at the dropzone. Your footage and certificate are handed over before the drive back.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/b44cf557-7471-43ac-b9e3-2dba7743c383"
+        }
+      ],
+      "included": [
+        "Return transfer within Pokhara valley",
+        "Safety equipment and tandem instructor",
+        "Briefing and harness fitting",
+        "Aircraft, dropzone and landing fees",
+        "Travel/adventure sports insurance, as advertised"
+      ],
+      "notIncluded": [
+        "Accommodation and meals",
+        "Transport to Pokhara",
+        "Personal expenses and tips",
+        "Any later reschedule fee, subject to confirmed terms"
+      ],
+      "faqs": [
+        {
+          "question": "Is prior experience necessary?",
+          "answer": "No. Your instructor manages the jump after a briefing of about twenty minutes."
+        },
+        {
+          "question": "What is the weight limit?",
+          "answer": "The operator states 95 kg including clothing. Contact it before booking if you are close to this limit."
+        },
+        {
+          "question": "Are hotel transfers included?",
+          "answer": "All packages include return transfers within Pokhara valley. Guests outside the valley meet at the dropzone."
+        },
+        {
+          "question": "How long does the outing take?",
+          "answer": "The outing takes 3 hours, including hotel transfers."
+        },
+        {
+          "question": "What should I wear?",
+          "answer": "Wear lace-up trainers, trousers and a light layer; leave loose valuables behind."
+        },
+        {
+          "question": "Can I wear glasses or contacts?",
+          "answer": "Yes. Goggles fit over glasses; contact lenses are also accepted."
+        },
+        {
+          "question": "May friends or family watch?",
+          "answer": "Yes. Let the operator know beforehand so it can consider transport space."
+        },
+        {
+          "question": "How do the filming tiers differ?",
+          "answer": "Deluxe uses handcam; VIP adds one camera flyer; Platinum adds a second and first-slot priority."
+        },
+        {
+          "question": "When is footage delivered?",
+          "answer": "Handcam files are supplied before departure. VIP and Platinum edited reels normally arrive by download in two to three days."
+        },
+        {
+          "question": "Can weather change the plan?",
+          "answer": "Yes. The chief instructor decides whether conditions permit jumping and the operator sends updates by WhatsApp."
+        }
+      ],
+      "policy": {
+        "weight": {
+          "status": "stated",
+          "maxKg": 95,
+          "womenMaxKg": null,
+          "menMaxKg": null,
+          "maxBmi": null,
+          "womenMaxBmi": null,
+          "menMaxBmi": null,
+          "includesClothing": true,
+          "surchargeBands": [],
+          "text": "The operator states 95 kg including clothing. Contact it before booking if you are close to this limit."
+        },
+        "age": {
+          "status": "unstated",
+          "minAge": null,
+          "guardianConsentBelow": null,
+          "text": null
+        },
+        "medical": {
+          "status": "unstated",
+          "text": null
+        },
+        "insurance": {
+          "status": "included",
+          "text": "Travel/adventure sports insurance, as advertised"
+        }
+      },
+      "packages": [
+        {
+          "id": "pokhara-nepal--deluxe",
+          "name": "Deluxe",
+          "summary": "Instructor handcam coverage.",
+          "priceAmount": 750,
+          "currency": "USD",
+          "priceUnit": "per person",
+          "priceText": "$750",
+          "includes": [
+            "Tandem jump from 13,000 ft",
+            "Instructor handcam video",
+            "Hotel pickup and drop in Pokhara",
+            "Jump Certificate",
+            "Insurance"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7"
+        },
+        {
+          "id": "pokhara-nepal--vip",
+          "name": "VIP",
+          "summary": "Handcam plus one dedicated camera flyer and an edited reel.",
+          "priceAmount": 900,
+          "currency": "USD",
+          "priceUnit": "per person",
+          "priceText": "$900",
+          "includes": [
+            "Tandem jump from 13,000 ft",
+            "Instructor handcam video",
+            "Hotel pickup and drop in Pokhara",
+            "Jump Certificate",
+            "Insurance",
+            "One dedicated cameramen",
+            "Edited highlight reel with music"
+          ],
+          "badge": "Most booked",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7"
+        },
+        {
+          "id": "pokhara-nepal--platinum",
+          "name": "Platinum",
+          "summary": "Handcam plus two camera flyers, edited footage and first-slot priority.",
+          "priceAmount": 1200,
+          "currency": "USD",
+          "priceUnit": "per person",
+          "priceText": "$1,200",
+          "includes": [
+            "Tandem jump from 13,000 ft",
+            "Instructor handcam video",
+            "Hotel pickup and drop in Pokhara",
+            "Jump Certificate",
+            "Insurance",
+            "Two dedicated cameramen",
+            "Edited highlight reel with music",
+            "First slot of the day",
+            "Multi angle and aerial footage"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/82db9a6f-c4ee-4dd8-b228-fb02614a97a7"
+        }
+      ],
+      "source": "https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal"
+    },
+    {
+      "slug": "a-license-course-pattaya",
+      "title": "A License Course",
+      "destinationSlug": "pattaya",
+      "category": "course",
+      "operator": null,
+      "durationText": "16 days",
+      "difficulty": "Moderate",
+      "altitudeFt": 13000,
+      "freefallSecondsApprox": null,
+      "facts": [
+        "25 Jumps",
+        "USPA A License",
+        "13,000 ft",
+        "Equipment Included"
+      ],
+      "summary": "Train toward your first skydiving license in Pattaya, Thailand. Start with ground training and instructor-led freefall training jumps, then work toward the required jumps, canopy control, packing knowledge, exams and instructor sign-offs.",
+      "description": "Train toward your first skydiving license in Pattaya, Thailand. Start with ground training and instructor-led freefall training jumps, then work toward the required jumps, canopy control, packing knowledge, exams and instructor sign-offs.Plan around 16 days and allow extra time for weather and individual progression. Repeat jumps may be needed and incur additional costs. Confirm your start date, final package and availability before booking.",
+      "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d",
+          "alt": "A solo student skydiver in freefall above the Pattaya coastline"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/c936274e-dbb1-4941-a861-2b646f4f85e5",
+          "alt": "An instructor teaching skydiving students in a classroom with a whiteboard and presentation screen"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/4e11ab8d-31d1-4755-a20d-ebd5edb8c1f2",
+          "alt": "A skydiver checking the blue straps of a parachute harness before a jump"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/d8b106b2-7338-4645-9d8a-5c7e0e436bae",
+          "alt": "Skydivers receiving a briefing beside the hangar at Dropzone Thailand"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/45a1daba-fb13-47a8-bda4-ecab44155d6d",
+          "alt": "A License Course, photo 5"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/eb54a662-1f5e-486a-98f9-6bb7230b80e9",
+          "alt": "A License Course, photo 6"
+        }
+      ],
+      "highlights": [
+        {
+          "caption": "It all starts on the ground",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/412d92fa-a120-45e2-99b7-e557c7c43bd5",
+            "alt": "Ground school: an instructor walks students through the jump at a screen"
+          }
+        },
+        {
+          "caption": "Checked, double-checked, ready",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/e5ba4092-142e-42bb-9e51-8bd47338922c",
+            "alt": "An instructor checking a student's rig before a jump"
+          }
+        },
+        {
+          "caption": "Walking out to the plane",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/313e4f73-e111-40c4-94c4-782750664169",
+            "alt": "Students in jumpsuits and rigs walking out to the plane in the late afternoon sun"
+          }
+        },
+        {
+          "caption": "Instructor-assisted jumps",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/045b390a-9409-4f70-9941-20be4441a32e",
+            "alt": "A student leaving the plane on an instructor-assisted jump"
+          }
+        },
+        {
+          "caption": "A grin you share with your instructor",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/df02e8ea-de7f-4fe0-a515-84b29b033738",
+            "alt": "A student and instructor holding grips, smiling in freefall"
+          }
+        },
+        {
+          "caption": "Nobody holding on. Just you.",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/375f9391-3d65-48a6-9ef5-a635904de17e",
+            "alt": "A student alone in freefall above clouds and coastline"
+          }
+        },
+        {
+          "caption": "Flying your own canopy",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/19bd38bc-15f4-4c8c-8737-9356648b00a1",
+            "alt": "A student flying their own yellow and green canopy under a clear blue sky"
+          }
+        },
+        {
+          "caption": "Every jump, debriefed on video",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/544aa821-44b4-4358-9806-5f9b51e0939e",
+            "alt": "A student's canopy flight playing back on the TV in the debrief room"
+          }
+        },
+        {
+          "caption": "The parachute you packed yourself",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/a46c7737-6b49-4fd5-acff-3de10ea5b0e5",
+            "alt": "A student flaking a red, white and blue parachute canopy before packing it"
+          }
+        },
+        {
+          "caption": "Theory and the written exam",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/fe38bb6f-f2d0-49da-98f9-66aed16f81ee",
+            "alt": "A student writing the A License exam at the dropzone"
+          }
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Ground Training",
+          "body": "Basics before the first student jump.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/45a1daba-fb13-47a8-bda4-ecab44155d6d"
+        },
+        {
+          "title": "Training Jumps",
+          "body": "First real freefall training jumps.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e"
+        },
+        {
+          "title": "Finish 25 Jumps",
+          "body": "Minimum USPA A-license jump requirement.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d"
+        },
+        {
+          "title": "Licensed Skydiver",
+          "body": "After completing the required skills, exams and instructor sign-offs, continue your progression as a licensed skydiver.",
+          "imageUrl": null
+        }
+      ],
+      "included": [
+        "Tandem jump: Introductory jump.",
+        "Pre-jump instruction: Briefings and preparation.",
+        "Training jumps: Instructor-led freefall.",
+        "A License training: Skills and sign-offs.",
+        "Equipment: Student gear rental.",
+        "Packing & landings: Guidance and radio assistance."
+      ],
+      "notIncluded": [
+        "Stay & transport: Accommodation and transfers.",
+        "Flights & entry: Airfare and entry fees.",
+        "Food & expenses: Meals and personal spending.",
+        "USPA fees: Membership and license application.",
+        "Extra training: Repeat and additional jumps."
+      ],
+      "faqs": [
+        {
+          "question": "What is an A License?",
+          "answer": "The A License is a beginner skydiving certification covering the required training, jumps, safety checks and basic skills needed to progress in the sport."
+        },
+        {
+          "question": "How long should I allow for training?",
+          "answer": "Plan around 16 days and allow extra time for weather and individual progression. Confirm your start date and availability before booking."
+        },
+        {
+          "question": "Are repeat jumps and extra training included?",
+          "answer": "Repeat and extra jumps, extended training costs, optional tunnel flying and the costs of a longer stay are excluded."
+        },
+        {
+          "question": "Does completing 25 jumps automatically earn the license?",
+          "answer": "No. You must also complete the required skills, exams and instructor sign-offs. Progression depends on meeting the required standards."
+        }
+      ],
+      "policy": {
+        "weight": {
+          "status": "unstated",
+          "maxKg": null,
+          "womenMaxKg": null,
+          "menMaxKg": null,
+          "maxBmi": null,
+          "womenMaxBmi": null,
+          "menMaxBmi": null,
+          "includesClothing": null,
+          "surchargeBands": [],
+          "text": null
+        },
+        "age": {
+          "status": "unstated",
+          "minAge": null,
+          "guardianConsentBelow": null,
+          "text": null
+        },
+        "medical": {
+          "status": "unstated",
+          "text": null
+        },
+        "insurance": {
+          "status": "unstated",
+          "text": null
+        }
+      },
+      "packages": [
+        {
+          "id": "a-license-pattaya--a-license-course",
+          "name": "A License Course",
+          "summary": "Full A License course option for students working toward licensed solo skydiving.",
+          "priceAmount": 155800,
+          "currency": "THB",
+          "priceUnit": "per person",
+          "priceText": "฿155,800",
+          "includes": [
+            "Tandem jump",
+            "Ground School",
+            "Instructor-led training jumps",
+            "A License training progression",
+            "Student equipment rental"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d"
+        }
+      ],
+      "source": "https://greedyadventures.com/destinations/pattaya/a-license-course-pattaya"
+    },
+    {
+      "slug": "aff-course-pattaya",
+      "title": "AFF Course",
+      "destinationSlug": "pattaya",
+      "category": "course",
+      "operator": null,
+      "durationText": "8 days",
+      "difficulty": "Easy",
+      "altitudeFt": 13000,
+      "freefallSecondsApprox": null,
+      "facts": [
+        "7 Jumps",
+        "Equipment Included",
+        "13,000 ft",
+        "Instructor Assisted"
+      ],
+      "summary": "Start your student skydiving journey with the Accelerated Freefall course in Pattaya, Thailand. Begin with ground training, then progress through AFF levels 1–7 with instructor-led jumps, briefings and feedback.",
+      "description": "Start your student skydiving journey with the Accelerated Freefall course in Pattaya, Thailand. Begin with ground training, then progress through AFF levels 1–7 with instructor-led jumps, briefings and feedback.Plan around 8 days and allow extra time for weather and individual progression. Repeat jumps may be needed and incur additional costs.AFF is the first stage of student training. It does not include the full A License pathway; further jumps, skills, checks and instructor sign-offs are needed to earn the license.",
+      "heroImageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e",
+          "alt": "A student skydiver in freefall with two instructors above the Pattaya coastline"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/c936274e-dbb1-4941-a861-2b646f4f85e5",
+          "alt": "An instructor teaching skydiving students in a classroom with a whiteboard and presentation screen"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/4e11ab8d-31d1-4755-a20d-ebd5edb8c1f2",
+          "alt": "A skydiver checking the blue straps of a parachute harness before a jump"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/f69dea6e-c0f4-4201-b63f-7c5e9cd6809d",
+          "alt": "A solo student skydiver in freefall above the Pattaya coastline"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/d8b106b2-7338-4645-9d8a-5c7e0e436bae",
+          "alt": "AFF Course, photo 5"
+        },
+        {
+          "type": "image",
+          "url": "https://v2studio.greedyadventures.com/api/public/media/45a1daba-fb13-47a8-bda4-ecab44155d6d",
+          "alt": "AFF Course, photo 6"
+        }
+      ],
+      "highlights": [
+        {
+          "caption": "It all starts on the ground",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/487c4bb7-f4b6-403d-8816-0c595b640c3a",
+            "alt": "Ground school: an instructor walks students through the jump at a screen"
+          }
+        },
+        {
+          "caption": "Walking out to the plane",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/313e4f73-e111-40c4-94c4-782750664169",
+            "alt": "Students in jumpsuits and rigs walking out to the plane in the late afternoon sun"
+          }
+        },
+        {
+          "caption": "Instructor-assisted jumps",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/24a48016-dd8d-4ee8-ae5f-1993ef4cf4e3",
+            "alt": "A student leaving the plane on an instructor-assisted jump"
+          }
+        },
+        {
+          "caption": "Flying your own body over the sea",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/0af04aab-32f9-4360-b566-27d0d5b5b0de",
+            "alt": "A student in a stable arch over the turquoise coast"
+          }
+        },
+        {
+          "caption": "Flying your own canopy",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/19bd38bc-15f4-4c8c-8737-9356648b00a1",
+            "alt": "A student flying their own yellow and green canopy under a clear blue sky"
+          }
+        },
+        {
+          "caption": "Every jump, debriefed on video",
+          "media": {
+            "type": "video",
+            "url": "https://v2studio.greedyadventures.com/api/public/media/544aa821-44b4-4358-9806-5f9b51e0939e",
+            "alt": "A student's canopy flight playing back on the TV in the debrief room"
+          }
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Ground Training",
+          "body": "Prepare for your first AFF jump with on-site ground school and practical instruction.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/45a1daba-fb13-47a8-bda4-ecab44155d6d"
+        },
+        {
+          "title": "AFF Training Jumps",
+          "body": "Work through AFF levels 1–7 with instructor briefings, training jumps and feedback. Progression depends on meeting the required standard at each level.",
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e"
+        },
+        {
+          "title": "AFF Completion & Next Steps",
+          "body": "Review your progression with your instructors and confirm which student jumps you are cleared to make next. AFF completion is not an A License. Further jumps, skills, checks and sign-offs are required, and the full A License progression is outside this package.",
+          "imageUrl": null
+        }
+      ],
+      "included": [
+        "Tandem jump: Introductory jump.",
+        "Ground school: Theory and practice.",
+        "AFF levels 1–7: Instructor-led jumps.",
+        "Instructor guidance: Briefings and feedback.",
+        "Equipment: Student gear rental.",
+        "Landing guidance: Radio assistance."
+      ],
+      "notIncluded": [
+        "A License progression: Training beyond AFF.",
+        "Stay & transport: Accommodation and transfers.",
+        "Flights & entry: Airfare and entry fees.",
+        "Food & expenses: Meals and personal spending.",
+        "Extra jumps & USPA: Repeats, membership and license fees.",
+        "Tunnel & extra days: Optional time and longer stays."
+      ],
+      "faqs": [
+        {
+          "question": "What is AFF?",
+          "answer": "AFF stands for Accelerated Freefall. The course introduces beginner students to ground training and instructor-led freefall progression through AFF levels 1–7."
+        },
+        {
+          "question": "How long should I allow for the course?",
+          "answer": "Plan around 8 days and allow extra time for weather and individual progression. Confirm your reporting time and availability before travel."
+        },
+        {
+          "question": "Does completing AFF give me an A License?",
+          "answer": "No. AFF is the initial student training path. Further jumps, skills, checks and instructor sign-offs are needed for the A License, and that full progression is not included in the AFF package."
+        },
+        {
+          "question": "Are repeat jumps and extra training included?",
+          "answer": "Repeat and extra jumps, USPA membership and license fees, optional tunnel flying and the costs of a longer stay are excluded."
+        }
+      ],
+      "policy": {
+        "weight": {
+          "status": "unstated",
+          "maxKg": null,
+          "womenMaxKg": null,
+          "menMaxKg": null,
+          "maxBmi": null,
+          "womenMaxBmi": null,
+          "menMaxBmi": null,
+          "includesClothing": null,
+          "surchargeBands": [],
+          "text": null
+        },
+        "age": {
+          "status": "unstated",
+          "minAge": null,
+          "guardianConsentBelow": null,
+          "text": null
+        },
+        "medical": {
+          "status": "unstated",
+          "text": null
+        },
+        "insurance": {
+          "status": "unstated",
+          "text": null
+        }
+      },
+      "packages": [
+        {
+          "id": "aff-pattaya--aff-course",
+          "name": "AFF Course",
+          "summary": "Accelerated freefall course option for beginner student skydivers.",
+          "priceAmount": 85800,
+          "currency": "THB",
+          "priceUnit": "per person",
+          "priceText": "฿85,800",
+          "includes": [
+            "Introductory tandem jump",
+            "On-site ground school",
+            "AFF levels 1–7",
+            "Instructor briefings and feedback",
+            "Student equipment rental",
+            "Radio-assisted landings"
+          ],
+          "badge": null,
+          "imageUrl": "https://v2studio.greedyadventures.com/api/public/media/d28150b3-a99f-48ba-986d-5d1def03691e"
+        }
+      ],
+      "source": "https://greedyadventures.com/destinations/pattaya/aff-course-pattaya"
+    }
+  ],
+  "reels": [
+    {
+      "id": "thailand_tandem2",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "label": "Tandem jump",
+      "caption": "Out the door at 13,000 ft and straight into the clouds.",
+      "videoUrl": "https://greedyadventures.com/media/reels/thailand_tandem2.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/thailand_tandem2.jpg"
+    },
+    {
+      "id": "india_tandem2",
+      "country": "India",
+      "countryCode": "IN",
+      "label": "Tandem jump",
+      "caption": "Nervous on the ground, high-fives after.",
+      "videoUrl": "https://greedyadventures.com/media/reels/india_tandem2.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/india_tandem2.jpg"
+    },
+    {
+      "id": "thailand_student_1",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "label": "A License course",
+      "caption": "First freefall, an instructor holding on.",
+      "videoUrl": "https://greedyadventures.com/media/reels/thailand_student_1.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/thailand_student_1.jpg"
+    },
+    {
+      "id": "russia_windtunnel",
+      "country": "Russia",
+      "countryCode": "RU",
+      "label": "Wind tunnel",
+      "caption": "Head-down flying indoors, no plane needed.",
+      "videoUrl": "https://greedyadventures.com/media/reels/russia_windtunnel.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/russia_windtunnel.jpg"
+    },
+    {
+      "id": "thailand3",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "label": "Tandem jump",
+      "caption": "Pulling faces in the plane, all smiles under canopy.",
+      "videoUrl": "https://greedyadventures.com/media/reels/thailand3.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/thailand3.jpg"
+    },
+    {
+      "id": "india_tandem",
+      "country": "India",
+      "countryCode": "IN",
+      "label": "Tandem jump",
+      "caption": "A first jump with friends and a soft landing.",
+      "videoUrl": "https://greedyadventures.com/media/reels/india_tandem.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/india_tandem.jpg"
+    },
+    {
+      "id": "russia_tandem",
+      "country": "Russia",
+      "countryCode": "RU",
+      "label": "Student course",
+      "caption": "Under canopy, then a first landing on the field.",
+      "videoUrl": "https://greedyadventures.com/media/reels/russia_tandem.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/russia_tandem.jpg"
+    },
+    {
+      "id": "thailand_student_2",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "label": "A License course",
+      "caption": "Flying solo above the Thai coast.",
+      "videoUrl": "https://greedyadventures.com/media/reels/thailand_student_2.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/thailand_student_2.jpg"
+    },
+    {
+      "id": "russia_student2",
+      "country": "Russia",
+      "countryCode": "RU",
+      "label": "Student course",
+      "caption": "Ground drills first, then the wind tunnel.",
+      "videoUrl": "https://greedyadventures.com/media/reels/russia_student2.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/russia_student2.jpg"
+    },
+    {
+      "id": "thailand_tandem",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "label": "Tandem jump",
+      "caption": "Thumbs up at the door, then a minute of freefall.",
+      "videoUrl": "https://greedyadventures.com/media/reels/thailand_tandem.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/thailand_tandem.jpg"
+    },
+    {
+      "id": "russia_student",
+      "country": "Russia",
+      "countryCode": "RU",
+      "label": "Student course",
+      "caption": "Just landed and still laughing.",
+      "videoUrl": "https://greedyadventures.com/media/reels/russia_student.mp4",
+      "posterUrl": "https://greedyadventures.com/media/reels/russia_student.jpg"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "how-to-start-wingsuiting",
+      "title": "How to Start Wingsuiting: Step-by-Step Guide",
+      "excerpt": "Wingsuiting is the most advanced skydiving discipline — and the most rewarding. Here's exactly what it takes to get there, step by step.",
+      "tag": "Solo Skydiving",
+      "publishedAt": "2026-03-17",
+      "readMinutes": 3,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.06dkmcm8x50z7.webp",
+      "coverAlt": "A wingsuit flyer above clouds and green fields",
+      "url": "https://greedyadventures.com/blog/how-to-start-wingsuiting"
+    },
+    {
+      "slug": "what-is-aff-course",
+      "title": "What is an AFF Course? Your Complete Guide to Learning Solo Skydiving",
+      "excerpt": "Learn everything about AFF (Accelerated Freefall) courses - the step-by-step training program to earn your skydiving license. Includes a category-by-category breakdown, costs and requirements.",
+      "tag": "Solo Skydiving",
+      "publishedAt": "2025-12-17",
+      "readMinutes": 8,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.0f538zve0k5oz.webp",
+      "coverAlt": "An AFF student in a green rig held by two instructors in freefall, high above fields under a blue sky",
+      "url": "https://greedyadventures.com/blog/what-is-aff-course"
+    },
+    {
+      "slug": "where-to-learn-to-skydive",
+      "title": "Where to Learn to Skydive: Choosing Your AFF Course in 2026",
+      "excerpt": "Ready to get your skydiving license? What to look for in an AFF course, and how Thailand, Dubai and Russia compare on cost, weather and timing.",
+      "tag": "Solo Skydiving",
+      "publishedAt": "2025-12-16",
+      "readMinutes": 4,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.2quwsa1hnuua8.webp",
+      "coverAlt": "AFF students and instructors in rigs and helmets on the dropzone at golden hour",
+      "url": "https://greedyadventures.com/blog/where-to-learn-to-skydive"
+    },
+    {
+      "slug": "skydiving-cost-after-license",
+      "title": "How Much Does Skydiving Cost After Your License? Complete 2026 Guide",
+      "excerpt": "Find out how much skydiving costs after getting your license. Compare jump ticket and rig rental prices across Thailand, Russia, Dubai, US. Plus money-saving tips for licensed skydivers.",
+      "tag": "Solo Skydiving",
+      "publishedAt": "2025-12-14",
+      "readMinutes": 3,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.3ev9v52o-a2ec.webp",
+      "coverAlt": "Jumpers gathered beside a red and blue biplane jump aircraft on the airfield",
+      "url": "https://greedyadventures.com/blog/skydiving-cost-after-license"
+    },
+    {
+      "slug": "how-to-start-solo-skydiving",
+      "title": "How to Start Solo Skydiving: Complete AFF Guide 2026",
+      "excerpt": "Learn how to start solo skydiving with our complete AFF (Accelerated Freefall) guide. From ground school to A-License - step-by-step path, requirements, and what to expect on your first jump.",
+      "tag": "Solo Skydiving",
+      "publishedAt": "2025-12-13",
+      "readMinutes": 2,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.3uyopl8r2gk6a.webp",
+      "coverAlt": "A student flying a bright pink parachute against a blue sky",
+      "url": "https://greedyadventures.com/blog/how-to-start-solo-skydiving"
+    },
+    {
+      "slug": "skydiving-in-dubai-palm-dropzone",
+      "title": "Skydiving in Dubai: Ultimate Guide to Palm Dropzone",
+      "excerpt": "Experience the thrill of skydiving over Dubai's iconic Palm Jumeirah with breathtaking views of the Arabian Gulf and futuristic skyline.",
+      "tag": "Tandem Skydiving",
+      "publishedAt": "2025-04-10",
+      "readMinutes": 3,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.16vlvnbo7w_8x.webp",
+      "coverAlt": "A smiling tandem pair in freefall, arms out, with Palm Jumeirah far below",
+      "url": "https://greedyadventures.com/blog/skydiving-in-dubai-palm-dropzone"
+    },
+    {
+      "slug": "skydiving-nepal-pokhara",
+      "title": "Skydiving in Nepal: Complete Guide to Pokhara",
+      "excerpt": "Experience the thrill of skydiving in Pokhara, Nepal, where snow-capped mountains meet serene lakes. Learn about packages, pricing, and what makes this Himalayan skydiving experience unique.",
+      "tag": "Tandem Skydiving",
+      "publishedAt": "2025-03-30",
+      "readMinutes": 2,
+      "coverUrl": "https://greedyadventures.com/_next/static/immutable/media/cover.0ivocri9fbr-p.webp",
+      "coverAlt": "A tandem pair in freefall with the snow-capped Annapurna range behind",
+      "url": "https://greedyadventures.com/blog/skydiving-nepal-pokhara"
+    }
+  ],
+  "whyCards": [
+    {
+      "title": "Vetted dropzones",
+      "subtitle": "Licensed. Rated. Checked.",
+      "tone": "sky"
+    },
+    {
+      "title": "Pick your date",
+      "subtitle": "Confirmed on WhatsApp",
+      "tone": "sun"
+    },
+    {
+      "title": "The price you see",
+      "subtitle": "No surprises at the desk",
+      "tone": "mint"
+    },
+    {
+      "title": "Free weather reschedule",
+      "subtitle": "Or your money back",
+      "tone": "lilac"
+    }
+  ],
+  "homepage": {
+    "featuredPostSlugs": [
+      "skydiving-in-dubai-palm-dropzone",
+      "what-is-aff-course",
+      "skydiving-nepal-pokhara"
+    ]
+  },
+  "policies": {
+    "terms": {
+      "source": "https://greedyadventures.com/terms",
+      "updated": "November 2026",
+      "sections": [
+        {
+          "heading": "Summary",
+          "body": "These terms and conditions apply when you use this website, create an Account and make a Booking with Greedy Adventures. They are written in plain language; please read them before you book.\nLast updated: November 2026"
+        },
+        {
+          "heading": "I. Terms",
+          "body": "The following terms are used on this page:\n“Activity” refers to the skydives, courses and other adventure experiences offered on this website.\n“Operator” means the dropzone, school or instructor that runs an Activity on the day.\n“Booking” means a request made on this website for an Activity on a date and start time, for the people named in it.\n“Account” means the customer account you create on this website with your email address or with Google.\n“Personal Data” means any information that identifies you, or could be used to identify you."
+        },
+        {
+          "heading": "1. Greedy Adventures and the Operator",
+          "body": "Greedy Adventures arranges Activities with the Operators who run them: the dropzones that fly the aircraft, the schools that train and certify, the instructors who fly the tandems. We are the Booking and the point of contact; the Activity itself is delivered by the Operator.\nThe Operator's own safety rules, weight limits and medical requirements apply on the day, and they are final. Where we know them, they are written on the experience page."
+        },
+        {
+          "heading": "2. Making a Booking",
+          "body": "When you book on this website you send a Booking request for a date, a start time and the people coming. It is confirmed once we confirm it with the Operator, and you can see its status in My bookings."
+        },
+        {
+          "heading": "3. Payment",
+          "body": "Nothing is charged on this website and no card details are ever entered here. You pay as shown on your Booking, usually to the Operator directly on the day.\nCourses and trips with fixed dates may ask for a deposit to hold a place. If so, it is shown when you book and agreed in writing before anything is taken."
+        },
+        {
+          "heading": "4. Prices and discount codes",
+          "body": "Prices are shown in the currency they are quoted in, for example Thai baht for Thailand and Indian rupees for India, and are not converted. What you see is what the Operator charges.\nA discount code applies only to the Booking it was entered on."
+        },
+        {
+          "heading": "5. Keeping your Account safe",
+          "body": "You need an Account to book, so we can show you your Bookings and reach you about them. Keep your sign-in details to yourself; anything booked from your Account is treated as booked by you.\nGive us accurate details for everyone on a Booking. You can ask us to close your Account at any time, as set out in our Privacy Policy."
+        },
+        {
+          "heading": "6. Requirements",
+          "body": "You must be 18 or older to make a tandem skydive, and you must bring valid photo identification. Where an Activity accepts younger participants with a guardian present, the age limit is on the experience page.\nTandem skydives carry a 100 kg weight limit. It is a limit of the harness and the canopy, not a judgement, and it cannot be waived.\nYou must declare any heart condition, respiratory condition, recent surgery, pregnancy, or anything you take regular medication for.\nNobody under the influence of alcohol or drugs will be permitted to take part. This is not negotiable and no refund is given in that situation."
+        },
+        {
+          "heading": "7. Safety and the Operator's discretion",
+          "body": "Every Activity depends on the weather and conditions. The instructor or pilot on the day has absolute discretion to delay, shorten or stop an Activity, and to decline a participant, on safety grounds.\nIf that happens you are not being penalised, and our Cancellation Policy sets out exactly what you get back."
+        },
+        {
+          "heading": "8. Photos and video",
+          "body": "Photo and video packages are shot by the Operator. Where a package includes media, it is normally handed over the same day; if equipment fails and no usable footage exists, that portion of the price is refunded.\nWe sometimes ask whether we can use a photograph of your jump on this website or on Instagram. We ask first, every time, and no is a complete answer with no effect on your Booking."
+        },
+        {
+          "heading": "VI. Cancellations",
+          "body": "What happens when the weather, you, we or the Operator change a Booking is set out in our Cancellation Policy, which forms part of these terms."
+        },
+        {
+          "heading": "9. Complaints",
+          "body": "If something goes wrong, tell us through Contact us or Ask a question on your Booking, and we will take it up with the Operator on your behalf."
+        },
+        {
+          "heading": "10. Liability",
+          "body": "Adventure sports carry inherent risk that cannot be removed by any amount of training or equipment. You will be asked to sign the Operator's own waiver on the day, and you should read it. Nothing in these terms limits any right you have that cannot be limited by law."
+        },
+        {
+          "heading": "11. Changes to these terms",
+          "body": "If these terms change, the version in force for a Booking is the one published when you made it."
+        }
+      ],
+      "tandemMaxKg": 100,
+      "tandemMinAge": 18
+    },
+    "cancellations": {
+      "source": "https://greedyadventures.com/cancellations",
+      "updated": "November 2026",
+      "sections": [
+        {
+          "heading": "Summary",
+          "body": "Weather, changes of plan, and what happens to your money. This policy forms part of our Terms and Conditions.\nThe short version: if the weather stops you jumping, you do not lose your money. If you cancel, what happens depends on how much notice you give. If you do not turn up, the slot is gone.\nLast updated: November 2026"
+        },
+        {
+          "heading": "1. If the weather stops the Activity",
+          "body": "Activities run only in safe conditions, and the person on the ground decides what is safe. If your load or Activity is held for weather you can:\nwait for the next window the same day, at no cost;\nmove to any other date, at no cost; or\ntake a full refund of anything you have paid.\nThere is no charge and no admin fee for a weather move. It is the most common reason an Activity does not run and it is nobody's fault."
+        },
+        {
+          "heading": "2. If the Activity is stopped part-way",
+          "body": "If an aircraft turns back or an Activity is stopped after you have started, the Operator will either re-run it when conditions allow or refund the part you did not receive.\nOn a multi-jump or multi-day package, days already completed are not refunded; the days you did not get are."
+        },
+        {
+          "heading": "3. Single-day Activities",
+          "body": "For a tandem jump or another single-day Activity, cancel with more than 48 hours' notice and there is nothing to pay. Inside 48 hours the Operator may have committed an instructor and a seat to you, so a charge may apply; we will tell you what it is before you confirm anything."
+        },
+        {
+          "heading": "4. Courses",
+          "body": "Cancel more than 7 days before the start date and any deposit is refunded in full. Inside 7 days the deposit may be held against the instructor time already reserved.\nOnce a course has started it is not refundable, because the instructor is committed for its whole length, but it can usually be paused and resumed within the same season."
+        },
+        {
+          "heading": "5. Multi-day trips and camps",
+          "body": "These have fixed departure dates, with flights and accommodation booked against them, so the terms are stricter. They are shown on each trip's page and they are the terms that apply."
+        },
+        {
+          "heading": "6. How to cancel",
+          "body": "Use Ask a question on the Booking in My bookings, or Contact us. A cancellation is effective when we acknowledge it, not when it is sent."
+        },
+        {
+          "heading": "7. If you do not turn up",
+          "body": "A no-show is treated as a same-day cancellation and the slot is not refunded. If something has genuinely gone wrong on the way, tell us as early as you can: we would much rather move you than lose you."
+        },
+        {
+          "heading": "III. If We or the Operator Cancel",
+          "body": "If we cancel for any reason other than weather or safety, such as a schedule change, an aircraft out of service or a course that does not fill, you choose between a full refund and an alternative date. Where the alternative costs more, we cover the difference.\nWe will never quietly move you onto a different package. Any change is offered, not applied."
+        },
+        {
+          "heading": "8. How refunds are paid",
+          "body": "Because payment is usually taken by the Operator on the day, most cancellations involve nothing to refund: there is simply nothing to pay.\nWhere a deposit has been paid, it is returned by the same method it was sent, normally within 7 working days of the cancellation being confirmed. Any bank or transfer fee charged by your own bank is outside our control."
+        },
+        {
+          "heading": "9. Travel insurance",
+          "body": "We strongly recommend insurance that explicitly covers the Activity you are booking. Many standard travel policies exclude skydiving and freefall, and a policy that excludes the thing you came to do is not cover.\nThis policy governs what we and the Operator refund. It cannot cover your flights, your accommodation or your time."
+        }
+      ]
+    },
+    "payment": "Nothing is charged on this website and no card details are ever entered here. You pay as shown on your Booking, usually to the Operator directly on the day.",
+    "contact": {
+      "phone": null,
+      "email": null,
+      "channels": [
+        "Request a call back form (name, phone, email, activity, question)",
+        "WhatsApp confirmation after booking"
+      ]
+    }
+  },
+  "conflicts": [
+    {
+      "id": "price-nepal-tile-vs-package",
+      "summary": "Nepal: homepage tile \"From\" price differs from the cheapest package price.",
+      "values": [
+        "US$400 (homepage tile)",
+        "$750 (Tandem Skydive — Pokhara, Nepal, Deluxe)"
+      ],
+      "rule": "Quote the package-level price and flag the tile; never pick silently."
+    },
+    {
+      "id": "altitude-nepal-tile-vs-package",
+      "summary": "Nepal: homepage tile altitude differs from the package page.",
+      "values": [
+        "10,000 ft (homepage tile)",
+        "13,000 ft (package page)"
+      ],
+      "rule": "Quote the package page and flag the discrepancy."
+    },
+    {
+      "id": "price-mount-abu-tile-vs-package",
+      "summary": "Mount Abu: homepage tile \"From\" price differs from the cheapest package price.",
+      "values": [
+        "₹29,999 (homepage tile)",
+        "₹35,400 (Tandem Skydive — Mount Abu, Rajasthan, Handycam Video)"
+      ],
+      "rule": "Quote the package-level price and flag the tile; never pick silently."
+    },
+    {
+      "id": "price-dubai-tile-vs-package",
+      "summary": "Dubai: homepage tile \"From\" price differs from the cheapest package price.",
+      "values": [
+        "AED 2,199 (homepage tile)",
+        "AED 2,749 (Palm Tandem Skydive, Photos & Video)"
+      ],
+      "rule": "Quote the package-level price and flag the tile; never pick silently."
+    },
+    {
+      "id": "weight-terms-vs-package",
+      "summary": "Terms state a flat 100 kg tandem limit, but packages publish different limits.",
+      "values": [
+        "100 kg (Terms)",
+        "Palm Tandem Skydive: women 90 kg / BMI 27.5, men 100 kg / BMI 30",
+        "Tandem Skydive — Mount Abu, Rajasthan: 113 kg",
+        "Tandem Skydive — Pokhara, Nepal: 95 kg"
+      ],
+      "rule": "Per-package limit wins (Terms: the operator's limits are final). Eligibility is advisory only."
+    },
+    {
+      "id": "age-terms-vs-package",
+      "summary": "Terms require 18+ for tandem, but a package publishes a different minimum age.",
+      "values": [
+        "18+ (Terms)",
+        "Tandem Skydive — Mount Abu, Rajasthan: 12+ (guardian consent below 18)"
+      ],
+      "rule": "Per-package rule wins; where a package is silent, hand off to a human."
+    },
+    {
+      "id": "insurance-not-provided",
+      "summary": "Insurance is not provided for some experiences while it is included in others.",
+      "values": [
+        "Palm Tandem Skydive: included",
+        "Sea View Tandem Skydive – Pattaya: included",
+        "Tandem Skydive — Mount Abu, Rajasthan: not_provided",
+        "Tandem Skydive — Pokhara, Nepal: included",
+        "A License Course: unstated",
+        "AFF Course: unstated"
+      ],
+      "rule": "State insurance per experience; never generalise."
+    },
+    {
+      "id": "policy-silent",
+      "summary": "Some experience pages publish no weight limit.",
+      "values": [
+        "Sea View Tandem Skydive – Pattaya: weight unstated, age unstated, medical unstated",
+        "A License Course: weight unstated, age unstated, medical unstated",
+        "AFF Course: weight unstated, age unstated, medical unstated"
+      ],
+      "rule": "Say the page publishes none, point to the Terms (declare conditions) and offer a callback. Do not guess."
+    },
+    {
+      "id": "not-bookable",
+      "summary": "Some destinations list no experiences.",
+      "values": [
+        "Indonesia (Indonesia)",
+        "Russia (Russia)"
+      ],
+      "rule": "Say 'coming soon, not bookable' and offer a callback."
+    },
+    {
+      "id": "contact-none-published",
+      "summary": "The site publishes no phone number or email address.",
+      "values": [
+        "Request a call back form (name, phone, email, activity, question)",
+        "WhatsApp confirmation after booking"
+      ],
+      "rule": "Never invent contact details. Offer the callback form."
+    }
+  ]
+}
