@@ -11,19 +11,20 @@ import { ChatActionsProvider } from "./chat-context";
 import { MessageList } from "./message-list";
 import "./chat.css";
 
-const SUGGESTIONS = [
-  "Show me the Pattaya packages",
-  "What is the weight limit in Nepal?",
-  "Photos from Dubai",
-];
-
 const MAX_INPUT = 1000;
 
 /**
  * Floating booking assistant. Conversation state lives here (useChat) so closing the panel
  * keeps the chat, and any booking form inside it, exactly as the person left it.
  */
-export function ChatWidget({ logoUrl }: { logoUrl: string }) {
+export function ChatWidget({
+  logoUrl,
+  suggestions,
+}: {
+  logoUrl: string;
+  /** Starter questions, derived from the dataset on the server. */
+  suggestions: string[];
+}) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -148,15 +149,14 @@ export function ChatWidget({ logoUrl }: { logoUrl: string }) {
           </button>
         </header>
 
-        <div className="chat-scroll" aria-live="polite">
+        <div className="chat-scroll">
           {messages.length === 0 ? (
             <div className="chat-empty">
               <p>
                 Ask about destinations, prices, weight limits or photos, or start a booking request.
-                The operator confirms every booking.
               </p>
               <div className="chat-suggest">
-                {SUGGESTIONS.map((s) => (
+                {suggestions.map((s) => (
                   <button key={s} type="button" className="btn btn-light" onClick={() => submit(s)}>
                     {s}
                   </button>

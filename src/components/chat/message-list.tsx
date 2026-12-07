@@ -7,7 +7,7 @@ import type { ChatMessage } from "@/lib/ai/tools";
 /** Renders `message.parts`: text as bubbles, tool parts through the card registry. */
 export function MessageList({ messages }: { messages: ChatMessage[] }) {
   return (
-    <ol className="chat-list">
+    <ol className="chat-list" role="log" aria-relevant="additions">
       {messages.map((message) => (
         <li
           key={message.id}

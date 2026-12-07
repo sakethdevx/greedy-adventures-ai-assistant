@@ -89,7 +89,7 @@ export function PackageCards({ part }: { part: Part }) {
       const single = out.packages.length === 1;
       return (
         <div className={single ? "cc-stack" : "cc-row-wrap"}>
-          <div className={single ? undefined : "cc-row"}>
+          <div className={single ? undefined : "cc-row"} role="group" aria-label="Packages">
             {out.packages.map((p) => (
               <PackageCard key={p.id} pkg={p} single={single} />
             ))}

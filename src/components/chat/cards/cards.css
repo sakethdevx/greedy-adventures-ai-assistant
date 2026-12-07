@@ -149,6 +149,8 @@
 }
 
 .cc-link {
+  display: inline-block;
+  padding-block: 4px;
   color: var(--muted);
   font-size: 12.5px;
   text-decoration: underline;
@@ -355,8 +357,6 @@
 }
 
 .bk-step .round-btn {
-  width: 36px;
-  height: 36px;
   font-size: 18px;
   line-height: 1;
 }
@@ -418,11 +418,11 @@
 }
 
 .bk-advice-needs_review {
-  border-color: var(--star);
+  border-color: var(--ink);
 }
 
 .bk-advice-ineligible {
-  border-color: var(--destructive, #df2225);
+  border-color: var(--destructive);
 }
 
 .bk-advice-ineligible > strong {
@@ -502,5 +502,11 @@
 
 .bk-dl dd {
   margin: 0;
+  font-weight: 500;
+}
+
+.bk-lbl {
+  color: var(--ink-2);
+  font-size: 13px;
   font-weight: 500;
 }

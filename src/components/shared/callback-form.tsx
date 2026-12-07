@@ -131,7 +131,7 @@ export function CallbackForm({
           name="phone"
           type="tel"
           autoComplete="tel"
-          placeholder="+66 81 234 5678"
+          placeholder="Include country code"
           required
           {...aria("phone")}
         />

@@ -82,6 +82,9 @@ Neutral, all verified in the site stylesheet: `#cfcfcf` (menu/field hover border
 - Cards inside chat reuse `.course` / `.btn` styling at a narrower width. Same radii, same borders, same type scale.
 - Empty state: a short factual line and 3 suggestion pills in `btn-light`. No greeting clichés.
 
+### Chat-card variations (deliberate, reviewed)
+Cards in the chat reuse the `.course` radius, border, tag and type scale at panel width, with these differences: the image is 4/3 (not 4/5) to keep cards short in a 400px panel; the price sits at 15.5/600 `ink` because it is the decision, not a hint; the flag and town sit in the body; there is no hover lift and no 2-line title clamp. The booking confirmation is a dashed `ink` ticket border (our addition, no equivalent on the site). Warning states use `ink` borders plus a text headline, never `star`.
+
 ## BANNED (enforced by `npm run check:brand` and `design-auditor`)
 1. Purple, violet, indigo, fuchsia, pink or orange **gradients** (and `from-/via-/to-` classes with those hues).
 2. Any gradient beyond the three site gradients plus the neutral reel scrim. No Tailwind `bg-gradient-*` utilities.

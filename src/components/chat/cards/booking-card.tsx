@@ -242,7 +242,9 @@ function BookingForm({ out }: { out: Ready }) {
           {err("travelDate")}
         </div>
         <div className="cb-row">
-          <label id={id("pp")}>Jumpers</label>
+          <span id={id("pp")} className="bk-lbl">
+            Jumpers
+          </span>
           <div className="bk-step" role="group" aria-labelledby={id("pp")}>
             <button
               type="button"
@@ -298,7 +300,7 @@ function BookingForm({ out }: { out: Ready }) {
             id={id("lphone")}
             type="tel"
             autoComplete="tel"
-            placeholder="+66 81 234 5678"
+            placeholder="Include country code"
             value={lead.phone}
             onChange={(e) => setLead({ ...lead, phone: e.target.value })}
             {...inv("lead.phone")}
@@ -419,7 +421,7 @@ function BookingForm({ out }: { out: Ready }) {
         </div>
       )}
       <p className="bk-fine">
-        {out.paymentNote ?? "Nothing is charged on the website. You pay as shown on your booking."}{" "}
+        {out.paymentNote ? `${out.paymentNote} ` : ""}
         This is a request until the operator confirms.
       </p>
 
@@ -466,8 +468,10 @@ function Ticket({
   out: Ready;
 }) {
   return (
-    <article className="cc-card bk bk-ticket" role="status">
-      <p className="bk-ticket-label">Booking request received</p>
+    <article className="cc-card bk bk-ticket">
+      <p className="bk-ticket-label" role="status">
+        Booking request received
+      </p>
       <p className="bk-ref">{result.ref}</p>
       {option && (
         <p className="cc-loc">
@@ -489,8 +493,7 @@ function Ticket({
       </dl>
       <p className="bk-fine">
         {result.duplicate ? "This request was already received. " : ""}
-        {out.paymentNote ?? "Nothing is charged on the website."} The operator confirms your
-        request.
+        {out.paymentNote ? `${out.paymentNote} ` : ""}The operator confirms your request.
         {out.confirmNote ? ` ${out.confirmNote}.` : ""}
       </p>
     </article>

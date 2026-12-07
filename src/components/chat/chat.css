@@ -35,8 +35,8 @@
 }
 
 .chat-fab:focus-visible,
-.chat-close:focus-visible,
-.chat-send:focus-visible {
+.chat-panel button:focus-visible,
+.chat-panel a:focus-visible {
   outline: 2px solid var(--sky);
   outline-offset: 2px;
 }
@@ -66,7 +66,7 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px 12px 20px;
+  padding: 8px 10px 8px 20px;
   background: var(--ink);
 }
 
@@ -78,8 +78,8 @@
 .chat-close {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 1px solid #ffffff29;
   border-radius: 50%;
   background: transparent;
@@ -116,12 +116,6 @@
   align-items: flex-start;
   gap: 8px;
   margin-top: 16px;
-}
-
-.chat-suggest .btn {
-  height: 40px;
-  padding: 0 18px;
-  font-size: 14px;
 }
 
 .chat-list {
@@ -197,18 +191,12 @@
   font-size: 14px;
 }
 
-.chat-error .btn {
-  height: 40px;
-  padding: 0 18px;
-  font-size: 14px;
-}
-
 .chat-compose {
   display: flex;
   flex: none;
   align-items: flex-end;
   gap: 8px;
-  padding: 12px 14px calc(14px + env(safe-area-inset-bottom) * 0);
+  padding: 12px 14px 14px;
   border-top: 1px solid var(--line);
 }
 
@@ -219,7 +207,7 @@
   max-height: 120px;
   padding: 12px 18px;
   border: 1px solid var(--line);
-  border-radius: 23px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font: 400 15px/1.4 var(--sans);
@@ -274,6 +262,13 @@
 
 /* Phones: a full-height sheet */
 @media (max-width: 600px) {
+  /* 16px stops iOS Safari zooming the page when a field is focused. */
+  .chat-panel input,
+  .chat-panel select,
+  .chat-panel textarea {
+    font-size: 16px;
+  }
+
   .chat-fab {
     right: 16px;
     bottom: calc(68px + env(safe-area-inset-bottom));

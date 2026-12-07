@@ -21,12 +21,23 @@ export const metadata: Metadata = {
   description: "Skydive around the world.",
 };
 
+/** Three starter questions built from the live destinations, so they can never go stale. */
+function starterQuestions(): string[] {
+  const live = site.destinations.filter((d) => d.status === "live");
+  const [a, b, c] = live;
+  return [
+    a && `Show me the ${a.name} packages`,
+    b && `What is the weight limit in ${b.name}?`,
+    c && `Photos from ${c.name}`,
+  ].filter((q): q is string => Boolean(q));
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${leagueGothic.variable}`}>
       <body>
         {children}
-        <ChatWidget logoUrl={site.brand.logoUrl} />
+        <ChatWidget logoUrl={site.brand.logoUrl} suggestions={starterQuestions()} />
       </body>
     </html>
   );
