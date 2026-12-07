@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 import type { ChatMessage } from "@/lib/ai/tools";
 import { BookingCard } from "./cards/booking-card";
+import { HandoffCard } from "./cards/handoff-card";
 import { MediaCard } from "./cards/media-card";
 import { PackageCards } from "./cards/package-cards";
 
@@ -20,6 +21,7 @@ const REGISTRY: Record<string, ComponentType<ToolCardProps<never>>> = {
   "tool-showPackages": PackageCards,
   "tool-showMedia": MediaCard,
   "tool-openBookingCard": BookingCard,
+  "tool-requestHumanHandoff": HandoffCard,
 };
 
 export function isToolPart(part: ChatPart): part is ToolPart {

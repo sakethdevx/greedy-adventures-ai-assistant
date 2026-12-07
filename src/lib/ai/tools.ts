@@ -2,11 +2,13 @@ import "server-only";
 import { tool, type InferUITools, type UIMessage } from "ai";
 import { z } from "zod";
 import { site } from "@/lib/data";
-import type {
-  MediaItem,
-  OpenBookingOutput,
-  ShowMediaOutput,
-  ShowPackagesOutput,
+import {
+  HANDOFF_REASONS,
+  type HandoffOutput,
+  type MediaItem,
+  type OpenBookingOutput,
+  type ShowMediaOutput,
+  type ShowPackagesOutput,
 } from "@/lib/card-types";
 import { allPackages, buildBookingCard, packageCardData } from "./card-data";
 
@@ -184,10 +186,38 @@ export const openBookingCard = tool({
   }),
 });
 
+export const requestHumanHandoff = tool({
+  description:
+    "Show the call-back request form so a real person can follow up. Use when the data is silent, out of scope or conflicting, the destination is coming soon (Indonesia, Russia), a weight or medical edge case needs the operator, or the user asks for a human. It sends nothing by itself: the user fills in and submits the form.",
+  inputSchema: z.object({
+    reason: z.enum(HANDOFF_REASONS),
+    topic: z.string().max(200).describe("What the call back is about, in a few words"),
+    userQuestion: z
+      .string()
+      .max(500)
+      .optional()
+      .describe("The user's question, to prefill the form"),
+  }),
+  // Read-only, like every tool here: it renders a form and writes nothing.
+  execute: async ({ reason, topic, userQuestion }): Promise<HandoffOutput> => ({
+    status: "ready",
+    reason,
+    topic,
+    question: userQuestion ?? topic,
+    activities: site.experiences.map((e) => e.title),
+  }),
+  toModelOutput: () => ({
+    type: "text",
+    value:
+      "The call-back form is now shown. Tell the user in one sentence that they can leave their number there and a person will call them back. Do not promise a time and do not invent contact details.",
+  }),
+});
+
 export const tools = {
   showPackages,
   showMedia,
   openBookingCard,
+  requestHumanHandoff,
   getPackageDetails,
 };
 

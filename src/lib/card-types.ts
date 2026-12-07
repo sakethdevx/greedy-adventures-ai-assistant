@@ -39,6 +39,26 @@ export type ShowMediaOutput =
   | { status: "ok"; experienceTitle: string; sourceUrl: string; items: MediaItem[] }
   | { status: "none"; experienceTitle: string };
 
+export const HANDOFF_REASONS = [
+  "out_of_scope",
+  "user_requested_human",
+  "source_conflict",
+  "weight_or_medical_edge_case",
+  "unsupported_destination",
+  "other",
+] as const;
+export type HandoffReason = (typeof HANDOFF_REASONS)[number];
+
+export interface HandoffOutput {
+  status: "ready";
+  reason: HandoffReason;
+  topic: string;
+  /** Prefill for the form's question box. */
+  question: string;
+  /** Experience titles from the dataset, offered as the form's activity choices. */
+  activities: string[];
+}
+
 /** One bookable package inside the booking card, with the policy the advisory check needs. */
 export interface BookingOption {
   id: string;

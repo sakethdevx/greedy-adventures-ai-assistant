@@ -6,13 +6,15 @@ import { z } from "zod";
  * handoff card both send exactly this shape. Shared by the browser and `/api/callbacks`,
  * which re-validates it: never trust the client copy.
  */
+const PHONE_MESSAGE = "Enter a phone number we can call, with country code";
+
+/** Digits, spaces and `+ ( ) . -` only, with at least 7 digits. One rule, one message. */
 export const PhoneSchema = z
   .string()
   .trim()
-  .regex(/^\+?[\d\s().-]{6,20}$/, "Enter a phone number we can call, with country code")
   .refine(
-    (v) => v.replace(/\D/g, "").length >= 7,
-    "Enter a phone number we can call, with country code",
+    (v) => /^\+?[\d\s().-]{6,20}$/.test(v) && v.replace(/\D/g, "").length >= 7,
+    PHONE_MESSAGE,
   );
 
 export const CallbackRequestSchema = z.object({
