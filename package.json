@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "format": "prettier --write src",
     "ai-log": "tsx scripts/export-ai-log.ts",
     "ai-log:hook": "tsx scripts/export-ai-log.ts --hook",
     "check": "npm run typecheck && npm run lint && npm run check:brand && npm run check:data && npm run ai-log:sync:check",
@@ -37,6 +38,7 @@
     "cheerio": "^1.2.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"

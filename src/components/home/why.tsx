@@ -12,10 +12,7 @@ const ART: Record<WhyCard["tone"], ReactNode> = {
   // Vetted dropzones: shield with a check
   sky: (
     <svg viewBox="0 0 40 40" aria-hidden="true">
-      <path
-        d="M20 4 7 9v9c0 8.3 5.5 15.6 13 18 7.5-2.4 13-9.7 13-18V9L20 4Z"
-        fill="currentColor"
-      />
+      <path d="M20 4 7 9v9c0 8.3 5.5 15.6 13 18 7.5-2.4 13-9.7 13-18V9L20 4Z" fill="currentColor" />
       <path
         d="m14 20 4.5 4.5L27 16"
         stroke="#fff"
@@ -40,12 +37,7 @@ const ART: Record<WhyCard["tone"], ReactNode> = {
         strokeWidth="2.5"
       />
       <path d="M5 14a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v2H5Z" fill="currentColor" />
-      <path
-        d="M13 4v7M27 4v7"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
+      <path d="M13 4v7M27 4v7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
       <circle cx="20" cy="25.5" r="5.5" fill="currentColor" />
       <path
         d="m17.6 25.6 1.7 1.7 3.2-3.4"
@@ -71,10 +63,7 @@ const ART: Record<WhyCard["tone"], ReactNode> = {
   lilac: (
     <svg viewBox="0 0 40 40" aria-hidden="true">
       <circle cx="15" cy="14" r="7" fill="#FFC53D" />
-      <path
-        d="M12 33a8 8 0 1 1 2-15.7A10 10 0 0 1 33 21a6 6 0 0 1-1 12H12Z"
-        fill="currentColor"
-      />
+      <path d="M12 33a8 8 0 1 1 2-15.7A10 10 0 0 1 33 21a6 6 0 0 1-1 12H12Z" fill="currentColor" />
     </svg>
   ),
 };
